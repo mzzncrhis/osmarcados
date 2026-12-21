@@ -156,6 +156,18 @@
     overflow: hidden;
   }
 
+  @media (min-width: 601px) {
+    .party-grid { cursor: grab; user-select: none; touch-action: pan-y pinch-zoom; }
+    .party-grid img { -webkit-user-drag: none; }
+    .party-grid.dragging, .party-grid.dragging * { cursor: grabbing; }
+    .party-grid.dragging .char-card-outer {
+      display: block;
+      flex: 0 0 var(--drag-width);
+      transition: none;
+      animation: none;
+    }
+  }
+
   /* CARD OUTER */
   .char-card-outer {
     flex: 1;
@@ -991,7 +1003,7 @@
         <div class="tl-body">
           <span class="tl-date">Primeira Mesa</span>
           <div class="tl-title">O misterioso e insuportável Conde Dubrown.</div>
-          <p class="tl-excerpt">Que maluco chato.</p>
+          <p class="tl-excerpt">Que maluco insuportável.</p>
           <span class="tl-read-hint">✦ clique para ler ✦</span>
         </div>
       </div>
@@ -1031,8 +1043,8 @@
 
   function cards() { return Array.from(grid.querySelectorAll('.char-card-outer')); }
   function total() { return cards().length; }
-  function pages() { return Math.max(1, Math.ceil(total() / VISIBLE)); }
-  function curPage() { return Math.floor(offset / VISIBLE); }
+  function pages() { return Math.max(1, total() - VISIBLE + 1); }
+  function curPage() { return offset; }
 
   function buildDots() {
     pagEl.innerHTML = '';
@@ -1040,7 +1052,7 @@
     for (let i = 0; i < pages(); i++) {
       const d = document.createElement('span');
       d.className = 'dot' + (i === curPage() ? ' active' : '');
-      d.addEventListener('click', () => navigate(i * VISIBLE));
+      d.addEventListener('click', () => navigate(i));
       pagEl.appendChild(d);
     }
   }
@@ -1077,8 +1089,77 @@
     render(dir);
   }
 
-  btnPrev.addEventListener('click', () => { if (offset > 0) navigate(offset - VISIBLE); });
-  btnNext.addEventListener('click', () => { if (offset + VISIBLE < total()) navigate(offset + VISIBLE); });
+  btnPrev.addEventListener('click', () => { if (offset > 0) navigate(offset - 1); });
+  btnNext.addEventListener('click', () => { if (offset + VISIBLE < total()) navigate(offset + 1); });
+
+  // Durante o arraste, mantenha as larguras atuais, inclusive a do cartão ampliado.
+  const desktop = window.matchMedia('(min-width: 601px)');
+  let drag = null;
+  let suppressClick = false;
+
+  grid.addEventListener('dragstart', e => e.preventDefault());
+  grid.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0 || drag) return;
+    suppressClick = false;
+    if (!desktop.matches || total() <= VISIBLE || e.target.closest('.back-close')) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, active: false };
+  });
+
+  window.addEventListener('pointermove', e => {
+    if (!drag || drag.id !== e.pointerId) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.active) {
+      if (Math.abs(dx) < 7) return;
+      if (Math.abs(e.clientY - drag.y) > Math.abs(dx)) { drag = null; return; }
+      grid.setPointerCapture(e.pointerId);
+      drag.active = suppressClick = true;
+      const items = cards();
+      const step = grid.clientWidth / VISIBLE;
+      const widths = items.map(c => c.getBoundingClientRect().width || step);
+      items.forEach((c,i) => c.style.setProperty('--drag-width', widths[i] + 'px'));
+      grid.classList.add('dragging');
+      drag.start = offset * step;
+      drag.step = step;
+    }
+    grid.scrollLeft = drag.start - dx;
+  });
+
+  function finishDrag(e) {
+    if (!drag || (e.pointerId != null && drag.id !== e.pointerId)) return;
+    const state = drag;
+    drag = null;
+    if (!state.active) return;
+    const distance = grid.scrollLeft - state.start;
+    const moved = Math.abs(distance) >= Math.min(40, state.step * 0.25);
+    if (e.type === 'pointerup' && moved) {
+      const steps = Math.max(1, Math.round(Math.abs(distance) / state.step));
+      offset = Math.max(0, Math.min(total() - VISIBLE, offset + Math.sign(distance) * steps));
+    }
+    grid.scrollLeft = 0;
+    cards().forEach((c,i) => {
+      c.style.removeProperty('--drag-width');
+      c.classList.remove('slide-in-right','slide-in-left');
+      const hide = i < offset || i >= offset + VISIBLE;
+      c.classList.toggle('hidden', hide);
+      if (hide) c.classList.remove('flipped');
+    });
+    grid.classList.remove('dragging');
+    updateArrows();
+    updateDots();
+    if (grid.hasPointerCapture(state.id)) grid.releasePointerCapture(state.id);
+  }
+  for (const event of ['pointerup','pointercancel','blur','resize'])
+    window.addEventListener(event, finishDrag);
+  grid.addEventListener('lostpointercapture', e => {
+    if (drag?.active) finishDrag(e);
+  });
+  grid.addEventListener('click', e => {
+    if (suppressClick && e.detail !== 0) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      suppressClick = false;
+    }
+  }, true);
 
   function flipCard(outer) {
     const isFlipped = outer.classList.contains('flipped');
