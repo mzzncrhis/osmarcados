@@ -965,73 +965,164 @@
 (() => {
   // Para ocultar toda a seção, troque true por false.
   // Isso esconde a seção, mas os arquivos no GitHub continuam públicos.
-  const VINCULOS_VISIVEIS = false;
+  const VINCULOS_VISIVEIS = true;
   if (!VINCULOS_VISIVEIS) return;
 
-  // Edite apenas os números. Cada valor abre também as fases anteriores.
+  // CADASTRO DOS DRAGÕES — mantenha uma vírgula depois de cada bloco.
+  // fase libera também as etapas anteriores. visivel controla somente este card.
   // 0 = Ovo | 1 = Recém-nascido | 2 = Filhote | 3 = Jovem | 4 = Adulto
-  const FASES_LIBERADAS = {
-    Julio: 0,
-    Lian: 0,
-    Derek: 0,
-    Rannir: 0,
-    Aeryn: 0,
-    Rico: 0,
-    Stiven: 0
-  };
-
+  // Use um id único, em minúsculas, sem espaços ou acentos. Exemplo para id 'novo1'
+  // assets/images/dragoes/novo1-ovo.webp e assets/images/dragoes/novo1-ovo-card.webp
+  // Sufixos das fases: ovo, recem-nascido, filhote, jovem, adulto.
   const dragoes = [
-    {nome:'Julio', id:'julio', cor:'#6e4927', afinidade:'Luz', traco:'Protetor', historias:[
-      'Quando Julio reza, os veios de ouro se iluminam no ritmo de sua voz.',
-      'Ainda dentro da casca, ele abre as asinhas sobre os dedos de Julio.',
-      'As primeiras escamas da juba despontam. Ao ouvir um galho partir, ele já se põe na frente de Julio.',
-      'As asas menores se encontram sobre o peito. Pela primeira vez, as penas formam um escudo.',
-      'O sol na testa do guardião acende. Sob as asas dele, o grupo inteiro encontra abrigo.'
-    ]},
-    {nome:'Lian', id:'liam', cor:'#4b2033', afinidade:'Arcana', traco:'Vigilante', historias:[
-      'Uma linha escura desce pela porcelana da casca. À luz da lua, parece uma lágrima.',
-      'Dois olhos rubros procuram Lian. A pequena marca da casca reaparece sob um deles.',
-      'As orelhas se voltam para cada ruído. A ponta branca da cauda denuncia onde ela se esconde.',
-      'Ao primeiro gesto de Lian, ela abre as asas cor de vinho e atravessa o lago em silêncio.',
-      'Sentada junto de Lian, ela espera uma palavra. A lágrima negra marca a promessa que ainda guarda.'
-    ]},
-    {nome:'Derek', id:'derek', cor:'#652333', afinidade:'Tormenta', traco:'Determinado', historias:[
-      'Sob os dedos de Derek, uma segunda pulsação começa a responder à primeira.',
-      'Os olhos de âmbar se fecham. Um ponto rubro continua acordado entre as placas da testa.',
-      'As antenas estremecem antes do trovão. Pequenos ganchos despontam ao longo da cauda.',
-      'A cada treino, Derek ouve a quitina se encaixar. O dragão já acompanha o giro de sua lâmina.',
-      'A Tormenta ruge. Os olhos rubros vigiam o horizonte enquanto os de âmbar seguem Derek.'
-    ]},
-    {nome:'Rannir', id:'rannir', cor:'#185034', afinidade:'Veneno', traco:'Preciso', historias:[
-      'Entre as escamas verdes, duas manchas douradas parecem acompanhar as serpentes de Rannir.',
-      'Uma serpente de Rannir se ergue. O recém-nascido imita a curva e abre o pequeno capelo.',
-      'Entre as folhas, só a ponta da cauda o entrega. Uma gota de veneno brilha na presa.',
-      'O segundo par de asas muda o rumo do bote no último instante. Rannir sorri e recua.',
-      'As membranas ganham um brilho verde. Ao sinal de Rannir, quatro asas conduzem um único bote.'
-    ]},
-    {nome:'Aeryn', id:'aeryn', cor:'#46596b', afinidade:'Vento', traco:'Inquieto', historias:[
-      'Um raio de sol toca a casca prateada. Por um instante, ela reflete as cores do cabelo de Aeryn.',
-      'A primeira luz atravessa suas asas. Ela tenta apanhar o reflexo que dança na mão de Aeryn.',
-      'Aeryn assobia. Num piscar de olhos, a pequena já está do outro lado da água.',
-      'O último par de asas se abre. Agora ela consegue mudar de direção sem perder altura.',
-      'Seis asas cortam a névoa. Uma garra roça o lago e espalha as cores de Aeryn em mil gotas.'
-    ]},
-    {nome:'Rico', id:'rico', cor:'#713823', afinidade:'Gelo', traco:'Curioso', historias:[
-      'Pequenas ilhas de marfim cobrem a casca de cobre. O ovo cabe entre as patas de Rico.',
-      'Dois bigodes finos espiam por uma fresta. Rico encosta o focinho e recebe uma cócega.',
-      'Ele descobre que a ponta da própria cauda se mexe. Rico já perdeu a conta das voltas.',
-      'Flutuando entre os galhos, ele tenta apanhar as pétalas antes que toquem o chá de Rico.',
-      'Ainda cabe nos ombros de Rico. Basta uma pétala no vento para fazê-lo desenrolar a cauda e partir.'
-    ]},
-    {nome:'Stiven', id:'stiven', cor:'#493724', afinidade:'Sombras', traco:'Astuto', historias:[
-      'À luz da lua, os pontos dourados mudam de lugar. Stiven jura que formam um mapa.',
-      'Stiven encontra a casca vazia. Duas orelhas douradas espiam de dentro da mochila.',
-      'Toda manhã, Stiven encontra uma moeda a menos na bolsa e uma escama dourada no lugar.',
-      'Aprendeu a voar sem fazer ruído. Stiven o reconhece pelas pintas que se movem contra as estrelas.',
-      'Quando abre as asas, uma segunda noite cobre o vale. Ainda guarda a primeira moeda que roubou de Stiven.'
-    ]}
-  ];
-  dragoes.forEach(pet => pet.fase = FASES_LIBERADAS[pet.nome]);
+    {
+      nome: 'Julio',
+      id: 'julio',
+      fase: 0,
+      visivel: true,
+      cor: '#6e4927',
+      afinidade: 'Luz',
+      traco: 'Protetor',
+      historias: [
+        "Quando Julio reza, os veios de ouro se iluminam no ritmo de sua voz.", // Ovo
+        "Ainda dentro da casca, ele abre as asinhas sobre os dedos de Julio.", // Recém-nascido
+        "As primeiras escamas da juba despontam. Ao ouvir um galho partir, ele já se põe na frente de Julio.", // Filhote
+        "As asas menores se encontram sobre o peito. Pela primeira vez, as penas formam um escudo.", // Jovem
+        "O sol na testa do guardião acende. Sob as asas dele, o grupo inteiro encontra abrigo.", // Adulto
+      ]
+    },
+    {
+      nome: 'Lian',
+      id: 'liam',
+      fase: 0,
+      visivel: true,
+      cor: '#4b2033',
+      afinidade: 'Arcana',
+      traco: 'Vigilante',
+      historias: [
+        "Uma linha escura desce pela porcelana da casca. À luz da lua, parece uma lágrima.", // Ovo
+        "Dois olhos rubros procuram Lian. A pequena marca da casca reaparece sob um deles.", // Recém-nascido
+        "As orelhas se voltam para cada ruído. A ponta branca da cauda denuncia onde ela se esconde.", // Filhote
+        "Ao primeiro gesto de Lian, ela abre as asas cor de vinho e atravessa o lago em silêncio.", // Jovem
+        "Sentada junto de Lian, ela espera uma palavra. A lágrima negra marca a promessa que ainda guarda.", // Adulto
+      ]
+    },
+    {
+      nome: 'Derek',
+      id: 'derek',
+      fase: 0,
+      visivel: true,
+      cor: '#652333',
+      afinidade: 'Tormenta',
+      traco: 'Determinado',
+      historias: [
+        "Sob os dedos de Derek, uma segunda pulsação começa a responder à primeira.", // Ovo
+        "Os olhos de âmbar se fecham. Um ponto rubro continua acordado entre as placas da testa.", // Recém-nascido
+        "As antenas estremecem antes do trovão. Pequenos ganchos despontam ao longo da cauda.", // Filhote
+        "A cada treino, Derek ouve a quitina se encaixar. O dragão já acompanha o giro de sua lâmina.", // Jovem
+        "A Tormenta ruge. Os olhos rubros vigiam o horizonte enquanto os de âmbar seguem Derek.", // Adulto
+      ]
+    },
+    {
+      nome: 'Rannir',
+      id: 'rannir',
+      fase: 0,
+      visivel: true,
+      cor: '#185034',
+      afinidade: 'Veneno',
+      traco: 'Preciso',
+      historias: [
+        "Entre as escamas verdes, duas manchas douradas parecem acompanhar as serpentes de Rannir.", // Ovo
+        "Uma serpente de Rannir se ergue. O recém-nascido imita a curva e abre o pequeno capelo.", // Recém-nascido
+        "Entre as folhas, só a ponta da cauda o entrega. Uma gota de veneno brilha na presa.", // Filhote
+        "O segundo par de asas muda o rumo do bote no último instante. Rannir sorri e recua.", // Jovem
+        "As membranas ganham um brilho verde. Ao sinal de Rannir, quatro asas conduzem um único bote.", // Adulto
+      ]
+    },
+    {
+      nome: 'Aeryn',
+      id: 'aeryn',
+      fase: 0,
+      visivel: true,
+      cor: '#46596b',
+      afinidade: 'Vento',
+      traco: 'Inquieto',
+      historias: [
+        "Um raio de sol toca a casca prateada. Por um instante, ela reflete as cores do cabelo de Aeryn.", // Ovo
+        "A primeira luz atravessa suas asas. Ela tenta apanhar o reflexo que dança na mão de Aeryn.", // Recém-nascido
+        "Aeryn assobia. Num piscar de olhos, a pequena já está do outro lado da água.", // Filhote
+        "O último par de asas se abre. Agora ela consegue mudar de direção sem perder altura.", // Jovem
+        "Seis asas cortam a névoa. Uma garra roça o lago e espalha as cores de Aeryn em mil gotas.", // Adulto
+      ]
+    },
+    {
+      nome: 'Rico',
+      id: 'rico',
+      fase: 0,
+      visivel: true,
+      cor: '#713823',
+      afinidade: 'Gelo',
+      traco: 'Curioso',
+      historias: [
+        "Pequenas ilhas de marfim cobrem a casca de cobre. O ovo cabe entre as patas de Rico.", // Ovo
+        "Dois bigodes finos espiam por uma fresta. Rico encosta o focinho e recebe uma cócega.", // Recém-nascido
+        "Ele descobre que a ponta da própria cauda se mexe. Rico já perdeu a conta das voltas.", // Filhote
+        "Flutuando entre os galhos, ele tenta apanhar as pétalas antes que toquem o chá de Rico.", // Jovem
+        "Ainda cabe nos ombros de Rico. Basta uma pétala no vento para fazê-lo desenrolar a cauda e partir.", // Adulto
+      ]
+    },
+    {
+      nome: 'Stiven',
+      id: 'stiven',
+      fase: 0,
+      visivel: true,
+      cor: '#493724',
+      afinidade: 'Sombras',
+      traco: 'Astuto',
+      historias: [
+        "À luz da lua, os pontos dourados mudam de lugar. Stiven jura que formam um mapa.", // Ovo
+        "Stiven encontra a casca vazia. Duas orelhas douradas espiam de dentro da mochila.", // Recém-nascido
+        "Toda manhã, Stiven encontra uma moeda a menos na bolsa e uma escama dourada no lugar.", // Filhote
+        "Aprendeu a voar sem fazer ruído. Stiven o reconhece pelas pintas que se movem contra as estrelas.", // Jovem
+        "Quando abre as asas, uma segunda noite cobre o vale. Ainda guarda a primeira moeda que roubou de Stiven.", // Adulto
+      ]
+    },
+    // DOIS NOVOS DRAGÕES — preencha os dados e mude visivel para true quando quiser revelar.
+    {
+      nome: 'Novo 1',
+      id: 'novo1',
+      fase: 0,
+      visivel: false,
+      cor: '#685038',
+      afinidade: '',
+      traco: '',
+      historias: [
+        "", // Ovo
+        "", // Recém-nascido
+        "", // Filhote
+        "", // Jovem
+        "", // Adulto
+      ]
+    },
+    {
+      nome: 'Novo 2',
+      id: 'novo2',
+      fase: 0,
+      visivel: false,
+      cor: '#685038',
+      afinidade: '',
+      traco: '',
+      historias: [
+        "", // Ovo
+        "", // Recém-nascido
+        "", // Filhote
+        "", // Jovem
+        "", // Adulto
+      ]
+    },
+  ].filter(pet => pet.visivel);
+  if (!dragoes.length) return;
+
   const host = document.getElementById('vinculos-draconicos');
   const root = host.attachShadow({mode:'open'});
   root.innerHTML = `<style>*{box-sizing:border-box}
@@ -1047,7 +1138,21 @@ h1:before,h1:after{content:"";height:12px;width:17%;background:linear-gradient(9
 h1:after{transform:rotate(180deg)}
 button{border:0;padding:0;background:none;font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:2px solid #fbe7b9;outline-offset:3px}
-#cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.95%;padding:8px .6% 1.9cqw}
+#cards{display:flex;gap:10px;padding:10px 7px 18px;overflow-x:auto;scrollbar-width:none;user-select:none;overscroll-behavior-x:contain}
+#cards::-webkit-scrollbar{display:none}
+.card{flex:0 0 max(132px,calc((100% - 60px)/7))}
+#cards{justify-content:safe center}
+#cards.longo .card{cursor:grab}
+#cards.drag .card{cursor:grabbing}
+#nav:not([hidden]){display:flex;justify-content:center;align-items:center;gap:14px;margin:0 0 16px}
+#nav:before,#nav:after{content:"";width:16%;height:1px;background:linear-gradient(90deg,transparent,#ae8347)}
+#nav:after{transform:rotate(180deg)}
+#nav button{width:42px;height:42px;color:#ffdc96;border:1px solid #af8245;background:#1a1016;box-shadow:inset 0 0 0 3px #130c0e,inset 0 0 0 4px #95653766}
+#nav button:enabled:hover{background:#432818;border-color:#ffe2a1}
+#nav button:disabled{opacity:.37;cursor:default}
+#nav svg{display:block;margin:auto;stroke:currentColor;stroke-width:1.6;fill:none}
+#avancar svg{transform:rotate(180deg)}
+#intervalo{color:#ecd19c;font:16px Georgia;white-space:nowrap;min-width:75px;text-align:center}
 .card,article{position:relative;background:#100912;border:1px solid #d5a652;box-shadow:0 4px 14px #0008}
 .card{aspect-ratio:.636;min-width:0;transition:transform .25s,box-shadow .25s}
 .card:after,article:after{content:"";pointer-events:none;position:absolute;inset:3px;border:1px solid #e3ad516e;--sz:clamp(14px,1.6cqw,23px);--orn2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(90 20 20)'%3E%3Cg fill='none' stroke='%23efbb62' stroke-width='1.3'%3E%3Cpath d='M1 38Q1 15 16 14Q12 3 29 2L38 1M1 29Q2 12 14 16Q15 1 38 1M3 4Q13 4 11 11Q4 13 3 4M5 29C0 17 17 13 12 22Q10 25 8 22M29 5C17 0 13 17 22 12Q25 10 22 8'/%3E%3C/g%3E%3Cpath fill='%23f3be67' d='M13 13L22 17 24 24 17 22Z'/%3E%3C/g%3E%3C/svg%3E");--orn3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(180 20 20)'%3E%3Cg fill='none' stroke='%23efbb62' stroke-width='1.3'%3E%3Cpath d='M1 38Q1 15 16 14Q12 3 29 2L38 1M1 29Q2 12 14 16Q15 1 38 1M3 4Q13 4 11 11Q4 13 3 4M5 29C0 17 17 13 12 22Q10 25 8 22M29 5C17 0 13 17 22 12Q25 10 22 8'/%3E%3C/g%3E%3Cpath fill='%23f3be67' d='M13 13L22 17 24 24 17 22Z'/%3E%3C/g%3E%3C/svg%3E");--orn4:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(270 20 20)'%3E%3Cg fill='none' stroke='%23efbb62' stroke-width='1.3'%3E%3Cpath d='M1 38Q1 15 16 14Q12 3 29 2L38 1M1 29Q2 12 14 16Q15 1 38 1M3 4Q13 4 11 11Q4 13 3 4M5 29C0 17 17 13 12 22Q10 25 8 22M29 5C17 0 13 17 22 12Q25 10 22 8'/%3E%3C/g%3E%3Cpath fill='%23f3be67' d='M13 13L22 17 24 24 17 22Z'/%3E%3C/g%3E%3C/svg%3E");--orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23efbb62' stroke-width='1.3'%3E%3Cpath d='M1 38Q1 15 16 14Q12 3 29 2L38 1M1 29Q2 12 14 16Q15 1 38 1M3 4Q13 4 11 11Q4 13 3 4M5 29C0 17 17 13 12 22Q10 25 8 22M29 5C17 0 13 17 22 12Q25 10 22 8'/%3E%3C/g%3E%3Cpath fill='%23f3be67' d='M13 13L22 17 24 24 17 22Z'/%3E%3C/svg%3E");background:var(--orn) 0 0/var(--sz) var(--sz) no-repeat,var(--orn2) 100% 0/var(--sz) var(--sz) no-repeat,var(--orn3) 100% 100%/var(--sz) var(--sz) no-repeat,var(--orn4) 0 100%/var(--sz) var(--sz) no-repeat;z-index:2}
@@ -1098,10 +1203,7 @@ h2{margin:8px 0 12px;font-size:clamp(24px,5cqw,32px)}
 p{margin-bottom:14px;font-size:17px}
 }
 @container(max-width:850px){
-#cards{display:flex;overflow-x:auto;gap:10px;padding:10px 7px 17px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#856238 transparent;cursor:grab}
-.card{flex:none;width:clamp(108px,26cqw,145px);scroll-snap-align:center}
-#cards.drag{scroll-snap-type:none;user-select:none}
-#cards.drag *{cursor:grabbing}
+.card{flex-basis:clamp(108px,26cqw,145px)}
 h1:before,h1:after{width:9%}
 }
 @container(max-width:530px){
@@ -1122,7 +1224,12 @@ h1:before,h1:after{display:none}
  #scene:has(.ampla){aspect-ratio:2.65}
 }
 </style><div class="vd-main"><header><small>Os Marcados</small><h1>Vínculos Dracônicos</h1></header>
-<div id="cards" aria-label="Companheiros do grupo"></div>
+<div id="cards" role="group" aria-label="Companheiros do grupo"></div>
+<div id="nav" hidden>
+<button id="voltar" type="button" aria-label="Rolar para a esquerda" aria-controls="cards"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12L15 20M20 8L16 12L20 16"/></svg></button>
+<span id="intervalo"></span>
+<button id="avancar" type="button" aria-label="Rolar para a direita" aria-controls="cards"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12L15 20M20 8L16 12L20 16"/></svg></button>
+</div>
 <article><div id="scene"></div><div class="copy">
 <div aria-live="polite"><small id="phase"></small><h2 id="heading"></h2><p id="story"></p><dl id="facts"></dl></div>
 <div id="steps" aria-label="Fases do dragão"></div>
@@ -1148,7 +1255,7 @@ h1:before,h1:after{display:none}
     if(principal){
       const largo = n===4 && ['derek','rico','aeryn'].includes(pet.id);
       if(largo)box.classList.add('ampla');
-      const foco = n===4 ? {julio:94,liam:84,derek:58,rannir:68,aeryn:61,rico:54,stiven:99}[pet.id] : 82;
+      const foco = n===4 ? {julio:94,liam:84,derek:58,rannir:68,aeryn:61,rico:54,stiven:99}[pet.id] ?? 82 : 82;
       box.style.setProperty('--focus',foco+'%');
       box.style.setProperty('--span', largo?'73%':(n===4 && pet.id==='rannir'?'86%':'95%'));
     }
@@ -1191,9 +1298,15 @@ h1:before,h1:after{display:none}
       caption.className='caption';sub.textContent=fases[max(pet)];
       caption.append(pet.nome,sub);b.append(arte(pet,max(pet)),caption);
       b.onclick=()=>{
-        const anterior=dragoes[atual];
-        if(atual!==i)mostrar(max(anterior));
-        atual=i;mostrar(max(pet));
+        if(atual!==i){
+          const anterior=dragoes[atual], antigo=faixa.children[atual];
+          const nivel=max(anterior);
+          if(antigo.querySelector('i').textContent!==fases[nivel]){
+            antigo.querySelector('i').textContent=fases[nivel];
+            antigo.querySelector('img').src=arquivo(anterior,nivel,true);
+          }
+        }
+        atual=i;mostrar(max(pet)); revelar(b);
       };
       $('cards').append(b);
     });
@@ -1203,27 +1316,76 @@ h1:before,h1:after{display:none}
       b.onclick=()=>mostrar(i);$('steps').append(b);
     });
     mostrar(max(dragoes[atual]));host.hidden=false;
-    const faixa=$('cards'), selecionado=faixa.children[atual];
-    faixa.scrollLeft=Math.max(0,selecionado.offsetLeft-faixa.offsetLeft-(faixa.clientWidth-selecionado.offsetWidth)/2);
   }
 
-  iniciar();
-  // A rolagem por toque é nativa. Com o mouse, arraste a faixa.
   const faixa=$('cards');
-  let gesto=null;
+  iniciar();
+  const limite=()=>Math.max(0,faixa.scrollWidth-faixa.clientWidth);
+  const passo=()=>faixa.firstElementChild.offsetWidth+10;
+  function atualizar(){
+    const x=faixa.scrollLeft, fim=limite();
+    $('nav').hidden=fim<=1;
+    faixa.classList.toggle('longo',fim>1);
+    $('voltar').disabled=x<=1;
+    $('avancar').disabled=x>=fim-1;
+    const rect=faixa.getBoundingClientRect();
+    const vistos=[];
+    Array.from(faixa.children).forEach((card,i)=>{
+      const r=card.getBoundingClientRect();
+      if(r.left>=rect.left-1 && r.right<=rect.right+1)vistos.push(i+1);
+    });
+    $('intervalo').textContent=vistos.length ? (vistos.length>1?vistos[0]+'–'+vistos[vistos.length-1]:vistos[0])+' de '+dragoes.length : '';
+  }
+  function mover(dx){
+    faixa.scrollBy({left:dx,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }
+  function revelar(b){
+    const r=b.getBoundingClientRect(),f=faixa.getBoundingClientRect();
+    if(r.left<f.left+6)mover(r.left-f.left-7);
+    else if(r.right>f.right-6)mover(r.right-f.right+7);
+  }
+  $('voltar').onclick=()=>mover(-passo());
+  $('avancar').onclick=()=>mover(passo());
+  faixa.addEventListener('scroll',atualizar,{passive:true});
+  new ResizeObserver(atualizar).observe(faixa);
+  atualizar();
+  faixa.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    const i=Array.from(faixa.children).indexOf(e.target);
+    const destinos={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:dragoes.length-1};
+    if(i<0||!Object.hasOwn(destinos,e.key))return;
+    e.preventDefault();
+    const b=faixa.children[destinos[e.key]];
+    if(b){b.focus({preventScroll:true});b.click()}
+  });
+  // Ao chegar à borda, a rodinha volta a rolar a página.
+  faixa.addEventListener('wheel',e=>{
+    if(e.ctrlKey||e.metaKey||!e.deltaY||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
+    const dx=e.deltaY*(e.deltaMode===1?25:e.deltaMode===2?faixa.clientWidth:1);
+    if(dx>0?faixa.scrollLeft>=limite()-1:faixa.scrollLeft<=1)return;
+    e.preventDefault();
+    faixa.scrollLeft+=dx;
+  },{passive:false});
+  let gesto=null, arrastou=false;
   faixa.addEventListener('pointerdown',e=>{
-    if(e.pointerType!=='mouse'||e.button!==0||faixa.scrollWidth<=faixa.clientWidth)return;
+    arrastou=false;
+    if(e.pointerType!=='mouse'||e.button!==0||limite()<=1)return;
     gesto={x:e.clientX,left:faixa.scrollLeft,id:e.pointerId};
   });
-  faixa.addEventListener('pointermove',e=>{
+  window.addEventListener('pointermove',e=>{
     if(!gesto||gesto.id!==e.pointerId)return;
     const dx=e.clientX-gesto.x;
-    if(!gesto.ativo&&Math.abs(dx)<6)return;
-    gesto.ativo=true;
-    faixa.classList.add('drag');
-    faixa.setPointerCapture(e.pointerId);
+    if(!arrastou&&Math.abs(dx)<6)return;
+    if(!arrastou){
+      arrastou=true;
+      faixa.classList.add('drag');
+      faixa.setPointerCapture(e.pointerId);
+    }
     faixa.scrollLeft=gesto.left-dx;
   });
+  faixa.addEventListener('click',e=>{
+    if(arrastou&&e.detail){e.stopPropagation();e.preventDefault()}
+  },true);
   function soltar(){gesto=null;faixa.classList.remove('drag')}
   for(const nome of ['pointerup','pointercancel','blur'])window.addEventListener(nome,soltar);
 })();
