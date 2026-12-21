@@ -960,6 +960,391 @@
 
 <div class="pagination" id="pagination"></div>
 
+<!-- VÍNCULOS DRACÔNICOS • INÍCIO -->
+<section id="vinculos-draconicos" aria-label="Vínculos Dracônicos" hidden></section>
+<script>
+(() => {
+  // === CONFIGURAÇÃO DOS VÍNCULOS ===
+  // true = exibir. Para ocultar a seção inteira, troque true por false.
+  // Isso oculta a interface. Não publique segredos no código de um site público.
+  const VINCULOS_VISIVEIS = true;
+  if (!VINCULOS_VISIVEIS) return;
+
+  // fase: 0 = Ovo | 1 = Recém-nascido | 2 = Filhote | 3 = Jovem | 4 = Adulto
+  // Para avançar, mude APENAS o número de fase no personagem desejado.
+  // Exemplo: nome: 'Lian', fase: 1, ... libera o nascimento e mantém o ovo.
+  // Os arquivos ficam em assets/images/dragoes/ ao lado do index.html.
+  // Para personalizar uma arte, substitua o PNG sem mudar o nome.
+  const dragoes = [
+    {
+      nome: 'Julio', fase: 4, afinidade: 'Luz', traco: 'Protetor',
+      cor: '#644624',
+      etapas: [
+        // 0 — Ovo
+        {
+          imagem: 'assets/images/dragoes/julio-ovo.png',
+          texto: 'Quando Julio reza, os veios de ouro se iluminam no ritmo de sua voz.'
+        },
+        // 1 — Recém-nascido
+        {
+          imagem: 'assets/images/dragoes/julio-nascimento.png',
+          texto: 'Antes mesmo de aprender a andar, ele abriu as asas para proteger as mãos de Julio.'
+        },
+        // 2 — Filhote
+        {
+          imagem: 'assets/images/dragoes/julio-filhote.png',
+          texto: 'Julio tentou ensinar o filhote a ficar quieto durante as preces. Agora ele acompanha cada verso com um assobio.'
+        },
+        // 3 — Jovem
+        {
+          imagem: 'assets/images/dragoes/julio-jovem.png',
+          texto: 'Ao primeiro sinal de perigo, ele pousa à frente de Julio. Por entre as asas abertas, a luz desenha um escudo no chão.'
+        },
+        // 4 — Adulto
+        {
+          imagem: 'assets/images/dragoes/julio-adulto.png',
+          texto: 'Suas asas douradas já abrigam o grupo inteiro. Ainda assim, quando Julio começa a rezar, ele baixa a cabeça e assobia.'
+        },
+      ]
+    },
+    {
+      nome: 'Lian', fase: 0, afinidade: 'Arcana', traco: 'Curioso',
+      cor: '#4f1c57',
+      etapas: [
+        // 0 — Ovo
+        {
+          imagem: 'assets/images/dragoes/lian-ovo.png',
+          texto: 'A cada feitiço de Lian, uma nova centelha violeta percorre a casca.'
+        },
+        // 1 — Recém-nascido
+        {
+          imagem: 'assets/images/dragoes/lian-nascimento.png',
+          texto: 'A primeira coisa que ele viu foram os olhos vermelhos de Lian.'
+        },
+        // 2 — Filhote
+        {
+          imagem: 'assets/images/dragoes/lian-filhote.png',
+          texto: 'Lian encontrou o pequeno dormindo sobre um grimório. A cada suspiro, uma letra da página brilhava em violeta.'
+        },
+        // 3 — Jovem
+        {
+          imagem: 'assets/images/dragoes/lian-jovem.png',
+          texto: 'Nos primeiros voos, desenhou no céu as mesmas runas que via Lian traçar com a ponta dos dedos.'
+        },
+        // 4 — Adulto
+        {
+          imagem: 'assets/images/dragoes/lian-adulto.png',
+          texto: 'Cristais de ametista coroam sua cabeça. Antes de lançar um feitiço, ele procura os olhos vermelhos que viu ao nascer.'
+        },
+      ]
+    },
+    {
+      nome: 'Derek', fase: 0, afinidade: 'Fogo', traco: 'Destemido',
+      cor: '#682413',
+      etapas: [
+        // 0 — Ovo
+        {
+          imagem: 'assets/images/dragoes/derek-ovo.png',
+          texto: 'Sob a palma de Derek, o calor das brasas dá lugar a uma pequena pulsação.'
+        },
+        // 1 — Recém-nascido
+        {
+          imagem: 'assets/images/dragoes/derek-nascimento.png',
+          texto: 'Ele soltou uma baforada de fuligem, espirrou e desafiou o próprio reflexo na armadura.'
+        },
+        // 2 — Filhote
+        {
+          imagem: 'assets/images/dragoes/derek-filhote.png',
+          texto: 'Ao pé da fogueira, ele escolhe a brasa mais quente e a leva até Derek como quem oferece um tesouro.'
+        },
+        // 3 — Jovem
+        {
+          imagem: 'assets/images/dragoes/derek-jovem.png',
+          texto: 'Quando Derek ergue a arma, o jovem dragão abre as asas. A luz das fissuras percorre suas escamas até a ponta da cauda.'
+        },
+        // 4 — Adulto
+        {
+          imagem: 'assets/images/dragoes/derek-adulto.png',
+          texto: 'Seu rugido faz a pedra tremer. Ao voltar da batalha, ainda escolhe uma única brasa para deixar aos pés de Derek.'
+        },
+      ]
+    },
+    {
+      nome: 'Rannir', fase: 0, afinidade: 'Natureza', traco: 'Brincalhão',
+      cor: '#20451f',
+      etapas: [
+        // 0 — Ovo
+        {
+          imagem: 'assets/images/dragoes/rannir-ovo.png',
+          texto: 'Durante a noite, brotaram pequenas folhas entre as escamas de esmeralda.'
+        },
+        // 1 — Recém-nascido
+        {
+          imagem: 'assets/images/dragoes/rannir-nascimento.png',
+          texto: 'Uma das serpentes de Rannir se aproximou. O pequeno dragão tentou imitá-la.'
+        },
+        // 2 — Filhote
+        {
+          imagem: 'assets/images/dragoes/rannir-filhote.png',
+          texto: 'Ele se esconde entre as folhas para preparar emboscadas. A ponta da cauda sempre o entrega.'
+        },
+        // 3 — Jovem
+        {
+          imagem: 'assets/images/dragoes/rannir-jovem.png',
+          texto: 'Rannir aprendeu a seguir o rastro de brotos que ele deixa nas clareiras onde treina seus primeiros mergulhos.'
+        },
+        // 4 — Adulto
+        {
+          imagem: 'assets/images/dragoes/rannir-adulto.png',
+          texto: 'Quando repousa, parece uma colina coberta de musgo. Só as serpentes de Rannir sabem onde encontrar seu focinho.'
+        },
+      ]
+    },
+    {
+      nome: 'Aeryn', fase: 0, afinidade: 'Vento', traco: 'Inquieto',
+      cor: '#385455',
+      etapas: [
+        // 0 — Ovo
+        {
+          imagem: 'assets/images/dragoes/aeryn-ovo.png',
+          texto: 'O ovo flutua por um instante toda vez que Aeryn prende a respiração.'
+        },
+        // 1 — Recém-nascido
+        {
+          imagem: 'assets/images/dragoes/aeryn-nascimento.png',
+          texto: 'Mal saiu da casca e já tentava alcançar os grãos de areia que suas asas levantavam.'
+        },
+        // 2 — Filhote
+        {
+          imagem: 'assets/images/dragoes/aeryn-filhote.png',
+          texto: 'Aeryn assobia e ele tenta imitar a nota. Por enquanto, só consegue levantar pequenos redemoinhos de areia.'
+        },
+        // 3 — Jovem
+        {
+          imagem: 'assets/images/dragoes/aeryn-jovem.png',
+          texto: 'Aprendeu a planar sobre os desfiladeiros. Quando escuta o assobio de Aeryn, dobra as asas e mergulha ao seu encontro.'
+        },
+        // 4 — Adulto
+        {
+          imagem: 'assets/images/dragoes/aeryn-adulto.png',
+          texto: 'Suas asas de opala conduzem os ventos do deserto. De muito longe, responde ao assobio de Aeryn com a nota exata.'
+        },
+      ]
+    },
+    {
+      nome: 'Rico', fase: 0, afinidade: 'Gelo', traco: 'Observador',
+      cor: '#243d66',
+      etapas: [
+        // 0 — Ovo
+        {
+          imagem: 'assets/images/dragoes/rico-ovo.png',
+          texto: 'A geada desenha estrelas sobre a casca, mesmo junto à fogueira.'
+        },
+        // 1 — Recém-nascido
+        {
+          imagem: 'assets/images/dragoes/rico-nascimento.png',
+          texto: 'Ele examinou Rico em silêncio e depois soprou um floco de neve na ponta do seu nariz.'
+        },
+        // 2 — Filhote
+        {
+          imagem: 'assets/images/dragoes/rico-filhote.png',
+          texto: 'Ele passa horas colecionando flocos de neve. Rico ainda tenta descobrir como consegue distinguir um do outro.'
+        },
+        // 3 — Jovem
+        {
+          imagem: 'assets/images/dragoes/rico-jovem.png',
+          texto: 'Do alto das montanhas, observa cada trilha. Ao regressar, desenha na geada um mapa para Rico.'
+        },
+        // 4 — Adulto
+        {
+          imagem: 'assets/images/dragoes/rico-adulto.png',
+          texto: 'As cristas de gelo refletem a luz das estrelas. Na pior das nevascas, um sopro seu revela a Rico o caminho de volta.'
+        },
+      ]
+    },
+    {
+      nome: 'Stiven', fase: 0, afinidade: 'Sombras', traco: 'Astuto',
+      cor: '#44311e',
+      etapas: [
+        // 0 — Ovo
+        {
+          imagem: 'assets/images/dragoes/stiven-ovo.png',
+          texto: 'À luz da lua, os pontos dourados mudam de lugar. Stiven jura que formam um mapa.'
+        },
+        // 1 — Recém-nascido
+        {
+          imagem: 'assets/images/dragoes/stiven-nascimento.png',
+          texto: 'Stiven procurou o filhote no ninho vazio. Duas orelhas douradas espiavam de dentro da mochila.'
+        },
+        // 2 — Filhote
+        {
+          imagem: 'assets/images/dragoes/stiven-filhote.png',
+          texto: 'Toda manhã, Stiven encontra uma moeda a menos na bolsa e uma escama dourada no lugar.'
+        },
+        // 3 — Jovem
+        {
+          imagem: 'assets/images/dragoes/stiven-jovem.png',
+          texto: 'Aprendeu a voar sem fazer ruído. À noite, Stiven o reconhece pelas pintas douradas que se movem contra as estrelas.'
+        },
+        // 4 — Adulto
+        {
+          imagem: 'assets/images/dragoes/stiven-adulto.png',
+          texto: 'Quando abre as asas, uma segunda noite cobre o vale. Entre suas garras, ainda guarda a primeira moeda que roubou de Stiven.'
+        },
+      ]
+    },
+  ];
+  // === FIM DA CONFIGURAÇÃO DOS VÍNCULOS ===
+  const host = document.getElementById('vinculos-draconicos');
+  const root = host.attachShadow({mode:'open'});
+  root.innerHTML = `<style>
+*{box-sizing:border-box}
+:host{display:block;width:100%;max-width:1400px;margin:42px auto 0;margin:0;background:radial-gradient(ellipse at 55% 0,#32162d80,transparent 65%),#09070c;color:#f5e7ce;font:18px Georgia,serif;min-height:0}
+.vd-main{width:min(96%,1320px);margin:auto;padding:23px 0}
+header{text-align:center}
+small{font:normal 11px Georgia;letter-spacing:.27em;color:#f2c679;text-transform:uppercase}
+header small{letter-spacing:.65em;font-size:14px}
+h1{display:flex;gap:2vw;justify-content:center;align-items:center;font-weight:400;font-size:clamp(29px,4.5vw,66px);margin:6px 0 23px}
+h1:before,h1:after{content:"";height:1px;width:13%;background:linear-gradient(90deg,transparent,#e9b965)}
+h1:after{transform:rotate(180deg)}
+button{cursor:pointer;background:none;border:none;font:inherit;color:inherit;padding:0}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+#cards{display:grid;grid-template-columns:repeat(7,1fr);gap:1%;padding:8px 4px 17px}
+.card,article{position:relative;border:1px solid #9c753a;background:#110b13}
+.card{aspect-ratio:.66;transition:.24s;min-width:0}
+.card:after,article:after{content:"";inset:4px;position:absolute;pointer-events:none;border:1px solid #e6b05b55;background:linear-gradient(135deg,#dba049 4px,transparent 5px) top left,linear-gradient(225deg,#dba049 4px,transparent 5px) top right,linear-gradient(45deg,#dba049 4px,transparent 5px) bottom left,linear-gradient(315deg,#dba049 4px,transparent 5px) bottom right;background-size:15px 15px;background-repeat:no-repeat}
+.card:hover,.card[aria-pressed=true]{transform:translateY(-4px);border-color:#ffdc86;box-shadow:0 0 14px #eb993e66}
+.card[aria-pressed=true]:before{content:"";position:absolute;bottom:-6px;left:calc(50% - 5px);width:10px;height:10px;background:#301717;border:1px solid #ffdc86;transform:rotate(45deg);z-index:3;box-shadow:0 0 8px #ffb347}
+.art{position:absolute;overflow:hidden;inset:0;display:block}
+.art img{position:absolute;max-width:none;pointer-events:none}
+.caption{position:absolute;inset:auto 0 0;padding:29% 0 8%;background:linear-gradient(transparent,#0b060cf5 53%,#100a11);font-size:clamp(18px,2.1vw,31px)}
+.caption i{display:block;font-size:.65em;color:#e8d0a9;margin-top:5px}
+article{overflow:hidden;margin:4px;isolation:isolate;background:radial-gradient(ellipse at 75% 55%,var(--tone),transparent 65%),#100b13}
+#scene{position:absolute;inset:0 0 0 auto;width:57%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 24%);overflow:hidden}
+#scene .art{margin:auto;aspect-ratio:1;width:100%;height:auto;top:50%;bottom:auto;transform:translateY(-50%)}
+#scene.lian .art{aspect-ratio:1.52}
+#scene.reveal{animation:birth .85s ease-out}
+@keyframes birth{0%{opacity:.15;filter:brightness(3);scale:1.06}100%{opacity:1;filter:brightness(1);scale:1}}
+.copy{width:51%;padding:clamp(24px,3vw,44px) 0 30px 4%;text-shadow:0 1px 8px black}
+h2{font-size:clamp(27px,3.6vw,53px);font-weight:400;margin:11px 0 15px}
+p{font-size:clamp(16px,1.55vw,23px);line-height:1.42;font-style:italic;max-width:95%;margin:0 0 17px;color:#ecdeca}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 19px;font-size:clamp(15px,1.45vw,21px)}
+dt{color:#d9b477}dd{margin:0}
+#steps{display:flex;justify-content:space-between;margin:26px 0 18px;max-width:445px;position:relative}
+#steps:before{content:"";position:absolute;width:85%;top:22px;left:7%;height:1px;background:linear-gradient(90deg,#ce9c55,#55412c);z-index:-1}
+#steps button{font-size:15px;min-width:54px;background:#110b13;color:#ad926b}
+#steps svg{display:block;width:44px;height:44px;margin:auto auto 6px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+#steps [aria-pressed=true]{color:#ffdc8f;filter:drop-shadow(0 0 6px #e0913a70)}
+#steps button:disabled{opacity:.55;cursor:default}
+#action{background:linear-gradient(115deg,#412b20,#271b17);color:#f8d186;border:1px solid #bf944d;padding:11px 22px;font-size:16px}
+#action:hover{background:#553626}
+footer{display:flex;justify-content:space-between;gap:15px;color:#b4a392;font:14px/1.5 Georgia;padding:12px 5px}
+footer button{color:#e1bf81;white-space:nowrap}
+@media(max-width:760px){
+.vd-main{width:100%;padding:16px 10px}header small{font-size:10px}
+h1{margin-bottom:10px}#cards{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#856238 transparent}
+.card{flex:none;width:clamp(103px,26vw,144px);scroll-snap-align:center}
+#scene{position:relative;width:100%;height:clamp(235px,73vw,360px);mask-image:linear-gradient(0deg,transparent,black 17%)}
+.copy{padding:0 20px 22px;width:100%;margin-top:-12px}
+h2{margin:8px 0}#steps{margin:17px 0}#action{width:100%}footer{font-size:12px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:host([hidden]){display:none!important}
+h1{font-family:Cinzel,Georgia,serif;font-size:clamp(23px,3.8vw,51px);text-align:center}
+h2{font-size:clamp(25px,3vw,44px)}
+#steps{gap:3px;max-width:530px}
+#steps button{font-size:clamp(12px,1.1vw,15px);min-width:0;padding:0 2px;flex:1}
+#steps button:disabled{opacity:.68}
+#steps button:disabled:after{content:"";display:block;margin:6px auto 0;width:10px;height:12px;background:linear-gradient(#ad926b,#ad926b) center bottom/10px 7px no-repeat,radial-gradient(ellipse at 50% 50%,transparent 32%,#ad926b 35% 57%,transparent 61%) center top/9px 11px no-repeat}
+#steps button{align-self:flex-start}
+#steps button:enabled:hover{color:#ffe0a5}
+#scene .art{top:0;bottom:0;transform:none;width:auto;height:100%;max-width:100%;margin:auto;mask-image:linear-gradient(90deg,transparent,black 13%,black 90%,transparent)}
+#scene{mask-image:none}
+#scene .art img.single{inset:0;width:100%;height:100%;object-fit:contain}
+.card .art img.single{inset:0;width:100%;height:83%;object-fit:cover}
+.caption{padding-top:31%;background:linear-gradient(transparent,#0b060cf5 65%,#100a11)}
+#steps svg{max-width:100%}
+@media(max-width:760px){
+#scene{height:clamp(230px,76vw,350px);margin-bottom:12px}
+#scene .art{mask-image:linear-gradient(0deg,transparent,black 10%,black 95%,transparent)}
+.copy{padding:4px 12px 18px}
+#steps button{font-size:12px;overflow-wrap:anywhere}
+#steps{margin-bottom:0}
+}
+</style><div class="vd-main"><header><small>Os Marcados</small><h1>Vínculos Dracônicos</h1></header>
+<div id="cards" aria-label="Companheiros do grupo"></div>
+<article><div id="scene"></div><div class="copy">
+<div aria-live="polite"><small id="phase"></small><h2 id="heading"></h2><p id="story"></p><dl id="facts"></dl></div>
+<div id="steps" aria-label="Fases do dragão"></div>
+</div></article>
+</div>`;
+  const icons = ['M24 4C9 4 0 44 24 44S39 4 24 4ZM15 16l9 7 9-7M10 26l14 10 14-10M24 23v13', 'M8 23L15 28L21 20L27 28L34 21L40 26Q40 44 24 44Q8 44 8 23ZM15 18Q14 5 25 5Q33 5 35 16M20 12L22 14L20 15M28 12L26 14L28 15', 'M7 44Q20 36 14 25L4 20 15 19 7 5 24 14 33 8 31 18 44 26 40 31 29 29Q22 34 34 44M24 20l4 2-3 1Z', 'M8 42Q4 34 14 32L21 29 9 8Q25 10 29 24L35 12 43 20 36 22Q34 35 23 35L28 43M18 36l-3 7M15 12l7 12', 'M4 43Q21 34 13 25L3 23 15 19 6 4 24 14 35 3 32 17 45 27 39 31 29 28Q23 34 35 44M15 25L5 31 16 30M23 20l5 2-3 1Z'];
+
+  const fases = ['Ovo','Recém-nascido','Filhote','Jovem','Adulto'];
+  const $ = id => root.getElementById(id);
+  const max = pet => Number.isInteger(pet.fase) && pet.fase>=0 && pet.fase<=4 ? pet.fase : 0;
+  let atual=1;
+  function arte(pet,n){
+    const box=document.createElement('span');
+    box.className='art';
+    const img=new Image();
+    img.alt=''; img.draggable=false;
+    img.className='single';
+    img.onerror=()=>{
+      img.remove();
+      box.style.cssText='display:grid;place-items:center;text-align:center;font-size:14px;color:#dfc286';
+      box.textContent='Ilustração indisponível';
+    };
+    img.src=pet.etapas[n].imagem;
+    box.append(img);
+    return box;
+  }
+  function mostrar(n){
+    const pet=dragoes[atual];
+    if(!Number.isInteger(n)||n<0||n>max(pet))return;
+    Array.from($('cards').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===atual));
+    const scene=$('scene');
+    scene.classList.remove('reveal');
+    scene.parentNode.style.setProperty('--tone',pet.cor);
+    scene.replaceChildren(arte(pet,n));
+    void scene.offsetWidth;
+    scene.classList.add('reveal');
+    $('phase').textContent=n===0?'Ovo • Em incubação':fases[n]+' • Vínculo dracônico';
+    $('heading').textContent='O '+fases[n].toLowerCase()+' de '+pet.nome;
+    $('story').textContent=pet.etapas[n].texto;
+    $('facts').replaceChildren();
+    for(const [key,value] of [['Afinidade',n&&pet.afinidade||'Desconhecida'],['Traço',n&&pet.traco||'Ainda oculto']]){
+      const a=document.createElement('dt'),v=document.createElement('dd');
+      a.textContent=key;v.textContent=value;$('facts').append(a,v);
+    }
+    Array.from($('steps').children).forEach((b,i)=>{
+      b.disabled=i>max(pet);
+      b.title=b.disabled?'Evolução ainda bloqueada':fases[i];
+      b.setAttribute('aria-pressed',i===n);
+    });
+  }
+  function iniciar(){
+    dragoes.forEach((pet,i)=>{
+      const b=document.createElement('button'), caption=document.createElement('span'),sub=document.createElement('i');
+      b.type='button';b.className='card';b.style.setProperty('--tone',pet.cor);
+      caption.className='caption';sub.textContent=fases[max(pet)];
+      caption.append(pet.nome,sub);b.append(arte(pet,max(pet)),caption);
+      b.onclick=()=>{atual=i;mostrar(max(pet))};
+      $('cards').append(b);
+    });
+    fases.forEach((name,i)=>{
+      const b=document.createElement('button');b.type='button';
+      b.innerHTML='<svg aria-hidden="true" viewBox="0 0 48 48"><path d="'+icons[i]+'"/></svg>'+name;
+      b.onclick=()=>mostrar(i);$('steps').append(b);
+    });
+    mostrar(max(dragoes[atual]));host.hidden=false;
+  }
+  iniciar();
+})();
+</script>
+<!-- VÍNCULOS DRACÔNICOS • FIM -->
+
 <!-- =============================================
      TIMELINE — Crônicas da Campanha
      ============================================= -->
