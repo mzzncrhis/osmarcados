@@ -1785,7 +1785,7 @@ body:has(#dest[open]){overflow:hidden}
  #dest .letters{display:block;overflow:visible;max-width:none;padding:6px 0;margin:0 auto;touch-action:pan-y pinch-zoom}
  #dest .letters:after,#dest .letters+.end:before,#dest .letters .slot:not(.current-card){display:none}
  #dest .letters .slot.current-card{display:block;width:min(100%,max(218px,35dvh),330px);margin:auto;perspective:none}
- #dest .letters .turn,#dest .letters .turn .letter,#dest .letters .turn .reverse{transform:none;transition:none;backface-visibility:visible;-webkit-backface-visibility:visible;transform-style:flat}
+ #dest .letters .slot.turned .turn,#dest .letters .turn,#dest .letters .turn .letter,#dest .letters .turn .reverse{transform:none;transition:none;backface-visibility:visible;-webkit-backface-visibility:visible;transform-style:flat}
  #dest .letters .slot.turned .turn .letter,#dest .letters .slot:not(.turned) .turn .reverse{display:none}
  #dest .letters .turn .letter:enabled span{display:none}
  #dest .letters .turn .letter:disabled{pointer-events:none}
