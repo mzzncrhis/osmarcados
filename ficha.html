@@ -18,7 +18,7 @@ header{position:sticky;top:0;z-index:6;background:#281919;padding:8px;flex-wrap:
 <main hidden><div class=title>Tormenta20</div><div id=view></div><div id=log class=log aria-live=polite></div></main>
 <script>
 const $=s=>document.querySelector(s),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-let d,who,rev,persist,leave,exit,dirty=false,busy=false,editing=false,fight=false,snapshot,undo,idx=-1,picture,fallback
+let preview=false,d,who,rev,persist,leave,exit,dirty=false,busy=false,editing=false,fight=false,snapshot,undo,idx=-1,picture,fallback
 const mod=['FOR','DES','CON','INT','SAB','CAR']
 const names='Acrobacia|Adestramento|Atletismo|Atuação|Cavalgar|Conhecimento|Cura|Diplomacia|Enganação|Fortitude|Furtividade|Guerra|Iniciativa|Intimidação|Intuição|Investigação|Jogatina|Ladinagem|Luta|Misticismo|Nobreza|Ofício I|Ofício II|Percepção|Pilotagem|Pontaria|Reflexos|Religião|Sobrevivência|Vontade'.split('|')
 const base=[1,5,0,5,1,3,4,5,5,2,1,3,1,5,4,3,5,1,0,3,3,3,3,4,1,1,1,4,4,4]
@@ -34,10 +34,10 @@ const defense=()=>10+(d.guard===6?0:d.attrs[d.guard])+d.armor+d.shield+d.bonus
 const roll=(name,n)=>{const r=1+Math.floor(Math.random()*20);log(name+' · d20 ('+r+') '+sign(n)+' = '+(n+r))}
 const button=(label,action,cls='action')=>'<button type="button" class="'+cls+'" onclick="'+action+'">'+label+'</button>'
 function log(text=''){$('#log').innerHTML=text?'<span>'+esc(text)+'</span>'+(undo?button('Desfazer','restore()'):''):''}
-function status(text){$('#status').textContent=text||who+' · '+(dirty?'Alterações pendentes':rev?'Ficha salva':'Revisar ficha inicial')}
+function status(text){$('#status').textContent=text||who+' · '+(dirty?'Alterações pendentes':rev?(preview?'Prévia privada':'Ficha salva'):'Revisar ficha inicial')}
 function bar(){
  status()
- $('#tools').innerHTML=(editing?button('Cancelar','cancelEdit()'):button(fight?'Ficha':'Combate','toggle()')+button('Editar ficha','edit()'))+'<button id=save onclick="save()">Salvar</button>'+button('Fechar','leave()')+button('Sair','exit()')
+ $('#tools').innerHTML=(editing?button('Cancelar','cancelEdit()'):button(fight?'Ficha':'Combate','toggle()')+button('Editar ficha','edit()'))+'<button id=save onclick="save()">Salvar</button>'+(preview?'':button('Fechar','leave()')+button('Sair','exit()'))
 }
 function mark(){dirty=true;status()}
 function restore(){[d.hp,d.mp]=undo;undo=null;mark();render();log('Alteração desfeita.')}
@@ -80,7 +80,7 @@ function render(){
 function test(i){const v=total(i)[0];if(v===null)return log('Esta perícia exige treinamento.');roll(names[i],v)}
 function spell(i){idx=idx===i?-1:i;render()}
 function cast(i){const s=d.spells[i];change('mp',-s.cost,s.name+' · Mana')}
-const textField=(label,k,v=d[k],wide=false)=>'<label class="'+(wide?'wide':'')+'">'+label+(wide?'<textarea maxlength=8000 name="'+k+'">'+esc(v)+'</textarea>':'<input maxlength=68 name="'+k+'" value="'+esc(v)+'">')+'</label>'
+const textField=(label,k,v=d[k],wide=false)=>'<label class="'+(wide?'wide':'')+'">'+label+(wide?'<textarea maxlength=32000 name="'+k+'">'+esc(v)+'</textarea>':'<input maxlength=68 name="'+k+'" value="'+esc(v)+'">')+'</label>'
 const numField=(label,k,v=d[k],min=-9999,max=9999)=>'<label>'+label+'<input required name="'+k+'" type=number min='+min+' max='+max+' value="'+v+'"></label>'
 const sel=(name,value,extra=false)=>'<select name="'+name+'">'+[...mod,...extra?['Nenhum']:[]].map((a,i)=>'<option value='+i+(value===i?' selected':'')+'>'+a+'</option>').join('')+'</select>'
 function spellForm(s){
@@ -136,7 +136,7 @@ async function save(){
  try{
  const v=await persist(rev,d)
  if(v!==rev+1)throw Error()
- rev=v;editing=dirty=false;undo=null;idx=-1;render();scrollTo(0,0);status('Ficha salva · '+who)
+ rev=v;editing=dirty=false;undo=null;idx=-1;render();scrollTo(0,0);status((preview?'Prévia atualizada · ':'Ficha salva · ')+who)
  }catch(e){status(e.code==='P0002'?'Ficha alterada em outro dispositivo. Copie as edições e reabra a ficha.':e.code==='23514'?'Ficha muito grande. Reduza as anotações.':'Erro ao salvar. Confira a conexão e tente novamente.')}
  finally{lock(false)}
 }
@@ -144,10 +144,10 @@ window.hasChanges=()=>busy||dirty
 window.canLeave=()=>!busy&&(!dirty||confirm('Fechar e descartar as alterações não salvas?'))
 window.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();leave()}}
 window.startSheet=(data,seed,write,close,logout)=>{
- who=data.nome;rev=data.versao;persist=write;leave=close;exit=logout
+ preview=!!seed.preview;who=data.nome;rev=data.versao;persist=write;leave=close;exit=logout
  const deck={'Julio Nagaita':'Julio','Lian':'Lian','Derek Tesla':'Derek','Rannir Curie':'Rannir','Aeryn Elaris':'Aeryn','Rico Patachoca':'Rico','Stiven Boscado':'Stiven'}
  const card=deck[who]
- picture=card?'tarot/'+card+'.webp':seed.image
+ picture=seed.tarot|| (card?'tarot/'+card+'.webp':seed.image)
  fallback=seed.image
  d=data.dados||{schema:1,level:seed.level,role:seed.role,race:seed.race,player:'',attrs:seed.attrs,hp:seed.hp,hpMax:seed.hp,mp:seed.mp,mpMax:seed.mp,guard:1,armor:0,shield:0,bonus:seed.def-10-seed.attrs[1],penalty:0,caster:seed.role==='Clérigo'?4:3,dc:0,skills:base.map(a=>({a,t:false,b:0})),spells:[],powers:'',attacks:'',notes:'',bag:''}
  $('main').hidden=false;render()
