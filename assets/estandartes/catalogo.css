@@ -1,0 +1,85 @@
+body:has(#players){padding:0 0 2rem;background:#080607}
+.header.campanha{
+  display:flex;flex-direction:column;align-items:center;
+  width:100%;height:28.65vw;margin:0;padding:1vw 12vw 0 0;
+  background:linear-gradient(#05020477,transparent 45%,transparent 84%,#080607),
+    url(vale.webp) center 36%/cover no-repeat;
+  animation:none
+}
+.campanha .marca{width:8.3vw;height:7.1vw;mix-blend-mode:screen;margin-bottom:-.32vw}
+.campanha .header-title{
+  font:500 4.75vw/1.1 Cinzel,Georgia,serif;letter-spacing:.04em;
+  background:linear-gradient(#b88140,#fff0bf 39%,#e7bf78 68%,#946028);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+  text-shadow:none;filter:drop-shadow(0 2px 8px black)
+}
+.campanha .header-eyebrow{
+  display:flex;align-items:center;gap:1.4vw;color:#eed6af;margin:.6vw 0 0;
+  font:500 max(10px,.82vw) Cinzel,Georgia,serif;letter-spacing:.32em;
+  text-shadow:0 1px 5px #000,0 1px 4px #000
+}
+.campanha .header-eyebrow:before,.campanha .header-eyebrow:after{
+  content:"";width:7vw;height:1px;background:linear-gradient(90deg,transparent,#b29257)
+}
+.campanha .header-eyebrow:after{transform:scaleX(-1)}
+.campanha + .carousel-wrap{max-width:1548px;width:97%}
+#party-grid .char-card-outer{border:none!important;padding-inline:min(.75vw,12px)}
+#party-grid .char-card-inner{min-height:clamp(330px,27.13vw,446px)}
+#party-grid:has(.flipped) .char-card-inner{min-height:610px}
+#party-grid .card-front{
+  --flag:polygon(0 0,100% 0,100% 94%,50% 100%,0 94%);
+  clip-path:var(--flag);background:linear-gradient(#cba25e,#201718 23%,#362522 65%,#fad189);
+  container-type:inline-size
+}
+#party-grid .card-front:before,#party-grid .card-front:after{
+  content:"";position:absolute;top:0;left:39%;width:22%;height:3%;
+  background:#cfaa6f;clip-path:polygon(0 0,100% 0,50% 100%);z-index:3;pointer-events:none
+}
+#party-grid .card-front:after{left:43%;width:14%;height:1.9%;background:#7a0f19}
+#party-grid .char-image-wrap{
+  position:absolute;inset:1px 2px 4px;width:auto;height:auto;min-width:0;clip-path:var(--flag)
+}
+#party-grid .char-image-wrap img{filter:none}
+#party-grid .char-image-wrap:before{display:none}
+#party-grid .char-image-wrap:after{
+  background:linear-gradient(transparent 53%,#0c050605 56%,#110708f5 79%,#26090b)
+}
+#party-grid .char-info{
+  position:absolute;inset:auto 0 9%;padding:0 3px;min-height:0;
+  background:none;border:none;display:flex;flex-direction:column;align-items:center;text-align:center
+}
+#party-grid .char-name{
+  font:700 clamp(15px,12.4cqw,29px)/1.1 "Cormorant Garamond",Georgia,serif;
+  color:#ffedcb;letter-spacing:0;overflow-wrap:anywhere;white-space:normal;margin:0
+}
+#party-grid .char-name:after{display:none}
+#party-grid .char-class{
+  order:1;text-transform:none;font:500 clamp(9px,5.65cqw,13px)/1.3 Cinzel,Georgia,serif;letter-spacing:.07em;
+  color:#e0bf89;opacity:1;transform:none;margin:5px 0 0
+}
+#party-grid .click-hint{display:none}
+#party-grid .char-desc{color:#f8e8cf;max-height:none;bottom:100%;background:linear-gradient(transparent,#100709e6 42%,#100709)}
+@media(max-width:950px){
+  .header.campanha{height:34vw;padding-top:2vw}
+  .campanha .header-title{font-size:5.4vw}
+  #party-grid .char-desc{display:none}
+}
+@media(max-width:600px){
+  .header.campanha{
+    height:calc(138px + 56vw);padding:40px 0 0;
+    background:linear-gradient(#080607 0%,#080607 118px,transparent 61%,transparent 89%,#080607),
+      url(vale.webp) right bottom/auto 59vw no-repeat
+  }
+  .campanha .marca{width:73px;height:64px}
+  .campanha .header-title{font-size:9vw}
+  .campanha .header-eyebrow{font-size:9px;margin-top:5px;letter-spacing:.22em}
+  #party-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 3vw;padding:0 3vw}
+  #party-grid .char-card-outer{padding:0;scroll-margin-top:10px}
+  #party-grid .flipped{grid-column:1/-1}
+  #party-grid .char-card-inner,#party-grid:has(.flipped) .char-card-inner{min-height:0}
+  #party-grid .card-front{height:81vw}
+  #party-grid .flipped .card-front{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #party-grid .char-card-outer,#party-grid .char-card-inner,#party-grid .char-image-wrap img{animation:none;transition:none}
+}
