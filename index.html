@@ -178,7 +178,7 @@
     position: relative;
   }
   .char-card-outer:last-child { border-right: 1px solid rgba(201,168,76,0.12); }
-  .char-card-outer:hover { flex: 2.2; border-color: rgba(201,168,76,0.25); z-index: 2; }
+  .char-card-outer:hover { border-color: rgba(201,168,76,0.25); z-index: 2; }
   .char-card-outer.flipped { flex: 3; border-color: rgba(201,168,76,0.45); z-index: 10; }
 
   .char-card-outer.hidden { display: none; }
@@ -245,7 +245,6 @@
     transition: transform 0.5s ease, filter 0.5s ease;
     filter: brightness(0.75) saturate(0.85);
   }
-  .char-card-outer:hover .char-image-wrap img { transform: scale(1.04); filter: brightness(0.95) saturate(1.1); }
   .char-image-wrap::after {
     content: '';
     position: absolute;
@@ -579,6 +578,44 @@
     .tl-card { max-width: 100%; }
     .modal-body { padding: 1rem 1.1rem 1.5rem; }
     .modal-img { height: 150px; }
+  }
+
+  /* O foco em um retrato não desloca os vizinhos. */
+  @media (min-width:601px) {
+    #party-grid .char-card-outer { min-width:0; transition:flex-grow .34s cubic-bezier(.22,.7,.24,1) }
+    #party-grid.dragging .char-card-outer { transition:none }
+    #party-grid .char-card-inner { transition-duration:.5s }
+    #party-grid .char-card-outer::before { transition:opacity .2s; pointer-events:none }
+    #party-grid .flipped .card-front, #party-grid .char-card-outer:not(.flipped) .card-back { pointer-events:none }
+    #party-grid .card-front { cursor:pointer; background:var(--dark-card) }
+    #party-grid.dragging .card-front { cursor:grabbing }
+    #party-grid .char-image-wrap { position:absolute; inset:0 0 86px }
+    #party-grid .char-image-wrap img { display:block; transform-origin:50% 32%; filter:none; transition:transform .38s cubic-bezier(.22,.68,.25,1) }
+    #party-grid img[src$="/derek.png"] { object-position:74% top }
+    #party-grid img[src$="/patachoca.png"] { object-position:26% top }
+    #party-grid img[src$="/stiven.jpeg"] { object-position:35% top }
+    #party-grid .char-image-wrap::before { content:''; position:absolute; inset:0; background:#08060b38; z-index:1; pointer-events:none; transition:opacity .25s ease }
+    #party-grid .char-image-wrap::after { background:linear-gradient(transparent 52%,var(--dark-card)) }
+    #party-grid .char-info { position:absolute; inset:auto 0 0; min-height:112px; padding:10px 6px 16px; background:linear-gradient(transparent,var(--dark-card) 25%); border:0; z-index:2 }
+    #party-grid .char-class { opacity:1; transform:none; letter-spacing:.16em; color:#ce9582; font-size:clamp(9px,.75vw,11px) }
+    #party-grid .char-name { white-space:normal; font-size:clamp(11px,1.14vw,17px); color:#f0d49a; line-height:1.25 }
+    #party-grid .char-name::after { content:''; display:block; width:35px; margin:10px auto 0; height:1px; background:linear-gradient(90deg,transparent,#cd9a52,transparent) }
+    #party-grid .char-desc { position:absolute; inset:auto 0 100%; margin:0; padding:46px 8% 6px; background:linear-gradient(transparent,#0e090ccc 45%,var(--dark-card)); max-height:none; font-size:clamp(12px,1vw,15px); line-height:1.35; color:#ede2cf }
+    #party-grid .click-hint { letter-spacing:.1em; font-size:9px; color:#d5b57d; margin-top:9px }
+    #party-grid :is(.char-desc,.click-hint) { opacity:0; transform:translateY(7px); transition:opacity .17s ease,transform .23s ease; pointer-events:none }
+    @media (hover:hover) and (pointer:fine) {
+      #party-grid:not(.dragging) .char-card-outer:not(.flipped):hover .char-image-wrap img { transform:scale(1.035) }
+      #party-grid:not(.dragging) .char-card-outer:hover .char-image-wrap::before { opacity:0 }
+      #party-grid:not(.dragging) .char-card-outer:hover::before { opacity:1 }
+      #party-grid:not(.dragging) .char-card-outer:hover :is(.char-desc,.click-hint) { opacity:1; transform:none; transition-delay:.055s }
+    }
+    @media (hover:none), (pointer:coarse) {
+      #party-grid :is(.char-desc,.click-hint) { opacity:1; transform:none }
+    }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    #party-grid *, #party-grid *::before { transition:none !important; animation:none !important }
+    #party-grid .char-image-wrap img { transform:none !important }
   }
 
   /* TABLET */
