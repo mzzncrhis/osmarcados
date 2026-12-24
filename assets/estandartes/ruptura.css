@@ -1,0 +1,11 @@
+#party-grid.ruptura .char-card-inner,
+#party-grid.ruptura .char-card-outer{transition:none;transform-origin:top left}
+#party-grid.ruptura .char-card-inner,
+#party-grid.ruptura .card-back{transform:none}
+#party-grid.ruptura .char-card-outer:not(.flipped) .card-back,
+#party-grid.ruptura .char-card-outer.flipped .card-front{display:none}
+#party-grid.ruptura{position:relative;overflow-anchor:none}
+#party-grid .ruptura-layer{position:absolute;inset:0;z-index:35;pointer-events:none}
+#party-grid .ruptura-layer .card-front{display:flex;position:absolute;inset:0;width:100%;height:100%}
+#party-grid .ruptura-layer .card-back{display:flex}
+#party-grid .ruptura-layer canvas{mix-blend-mode:screen}

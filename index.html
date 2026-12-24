@@ -685,6 +685,8 @@
 #sheetPane iframe{border:0;width:100%;height:100%;display:block}#sheetPane button{position:absolute;top:12px;right:12px}
 body:has(#sheetPane[open]){overflow:hidden}
 </style><link rel="stylesheet" href="assets/estandartes/catalogo.css">
+<link rel="stylesheet" href="assets/estandartes/ruptura.css">
+<script defer src="assets/estandartes/ruptura.js"></script>
 </head>
 <body><nav id="players" aria-label="Área do jogador"><button type="button" id="playersButton" aria-expanded="false" aria-controls="playersPanel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4z M9 4v16 M12 9h5 M12 13h4"/></svg>Jogador</button><div id="playersPanel" hidden><button type="button" class="fullsheet" id="sheetOpen" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5z M9 9a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M8 17q4 -7 8 0"/></svg>Minha ficha</button><button type="button" class="fullsheet" id="guiaOpen" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0 -8a4 4 0 1 0 0 8 M2 21v-2q0 -5 7 -5q3 0 4 1 M18 12v8 M14 16h8"/></svg>Criar personagem</button></div></nav><button id="masterOpen" class="fullsheet" aria-label="Central do Mestre" title="Central do Mestre" aria-haspopup="dialog"></button>
 
@@ -1634,20 +1636,17 @@ h1:before,h1:after{display:none}
 
   function flipCard(outer) {
     const isFlipped = outer.classList.contains('flipped');
-    cards().forEach(c => c.classList.remove('flipped'));
-    if (!isFlipped) {
-      outer.classList.add('flipped');
-      if (window.innerWidth <= 600)
-        setTimeout(() => outer.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
-    }
+    const change = () => {
+      cards().forEach(c => c.classList.toggle('flipped', c === outer && !isFlipped));
+    };
+    if (window.ruptureCard) window.ruptureCard(outer, change);
+    else change();
   }
 
   function unflipCard(event, btn) {
     event.stopPropagation();
     const outer = btn.closest('.char-card-outer');
-    outer.classList.remove('flipped');
-    if (window.innerWidth <= 600)
-      setTimeout(() => outer.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+    if (outer.classList.contains('flipped')) flipCard(outer);
   }
 
   window.refreshParty = () => { buildDots(); updateDots(); updateArrows(); };
