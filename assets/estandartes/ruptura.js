@@ -11,9 +11,10 @@
   const control=document.getElementById('rupturaMode') || document.createElement('select');
   if (!control.options.length) control.add(new Option('Sistema','auto'));
   const key='osmarcados.ruptura';
+  control.value='on';
   try {
     const saved=localStorage.getItem(key);
-    if(['on','off'].includes(saved))control.value=saved;
+    if(['on','off','auto'].includes(saved))control.value=saved;
   } catch {}
   const enabled=()=>control.value==='on'||(control.value==='auto'&&!reduce.matches);
   function sync(){
