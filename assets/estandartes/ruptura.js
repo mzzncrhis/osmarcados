@@ -8,6 +8,23 @@
   const smooth = n => clamp(n)**2*(3-2*clamp(n));
   const box = node => node.getBoundingClientRect();
   let active;
+  const control=document.getElementById('rupturaMode') || document.createElement('select');
+  if (!control.options.length) control.add(new Option('Sistema','auto'));
+  const key='osmarcados.ruptura';
+  try {
+    const saved=localStorage.getItem(key);
+    if(['on','off'].includes(saved))control.value=saved;
+  } catch {}
+  const enabled=()=>control.value==='on'||(control.value==='auto'&&!reduce.matches);
+  function sync(){
+    control.options[0].textContent=reduce.matches?'Sistema (desativada)':'Sistema (ativada)';
+    stop();
+  }
+  control.addEventListener('change',()=>{
+    try {localStorage.setItem(key,control.value)} catch {}
+    sync();
+  });
+  sync();
   function stop() {
     if (!active) return;
     cancelAnimationFrame(active.frame);
@@ -15,9 +32,14 @@
     active.layer.remove();
     active = null;
   }
-  window.addEventListener('resize',stop);
+  // A barra de endereço móvel pode mudar a altura durante scrollIntoView.
+  let layoutWidth=innerWidth;
+  window.addEventListener('resize',()=>{
+    if(layoutWidth!==innerWidth) stop();
+    layoutWidth=innerWidth;
+  });
   window.addEventListener('pagehide',stop);
-  reduce.addEventListener?.('change',stop);
+  reduce.addEventListener?.('change',sync);
   grid.addEventListener('pointermove',()=>{if(grid.classList.contains('dragging')) stop()});
   document.querySelectorAll('.carousel-wrap .arrow-btn,#pagination').forEach(n=>n.addEventListener('click',stop,true));
   grid.classList.add('ruptura');
@@ -43,8 +65,8 @@
     const sparks=Array.from({length:165},()=>[random(),random(),random(),random()]);
     return {pieces,sparks};
   }
-  function effects(layer,front,w,h) {
-    const img=front.querySelector('img'),dpr=Math.min(devicePixelRatio||1,2);
+  function effects(layer,front,w,h,img) {
+    const dpr=Math.min(devicePixelRatio||1,2);
     function surface(width,height){
       const canvas=document.createElement('canvas');
       canvas.width=Math.ceil(width*dpr);canvas.height=Math.ceil(height*dpr);
@@ -54,11 +76,15 @@
     const pad=w*.62, ctx=surface(w+2*pad,h+2*pad);
     ctx.canvas.style.position='absolute';ctx.canvas.style.left=ctx.canvas.style.top=-pad+'px';
     layer.append(ctx.canvas);ctx.translate(pad,pad);
-    const photo=surface(w,h),ratio=Math.max(w/img.naturalWidth,h/img.naturalHeight);
+    const photo=surface(w,h);
     const align=parseFloat(getComputedStyle(img).objectPosition)/100;
     photo.beginPath();photo.moveTo(0,0);photo.lineTo(w,0);photo.lineTo(w,.94*h);
     photo.lineTo(w*.5,h);photo.lineTo(0,.94*h);photo.closePath();photo.clip();
-    photo.drawImage(img,(w-img.naturalWidth*ratio)*(Number.isFinite(align)?align:.5),0,img.naturalWidth*ratio,img.naturalHeight*ratio);
+    photo.fillStyle='#461a1a';photo.fillRect(0,0,w,h);
+    if(img.naturalWidth && img.naturalHeight){
+      const ratio=Math.max(w/img.naturalWidth,h/img.naturalHeight);
+      photo.drawImage(img,(w-img.naturalWidth*ratio)*(Number.isFinite(align)?align:.5),0,img.naturalWidth*ratio,img.naturalHeight*ratio);
+    }
     const shade=photo.createLinearGradient(0,h*.45,0,h);
     shade.addColorStop(0,'#11070820');shade.addColorStop(.65,'#110708f5');shade.addColorStop(1,'#26090b');
     photo.fillStyle=shade;photo.fillRect(0,0,w,h);
@@ -111,8 +137,10 @@
     const face=card.querySelector('.card-front'),back=card.querySelector('.card-back');
     const first=box(closing?back:face);
 
+
     const oldHeight=box(grid).height;
-    const still=reduce.matches||!face.querySelector('img')?.naturalWidth||!first.width;
+    const img=face.querySelector('img');
+    const still=!enabled()||!first.width;
     const others=Array.from(grid.querySelectorAll('.char-card-outer')).filter(c=>c!==card&&c.offsetWidth);
     const old=others.map(c=>box(c.querySelector(".char-card-inner")));
     const paper=closing&&!still?back.cloneNode(true):back;
@@ -121,11 +149,17 @@
     if(mobile.matches){
       const rect=box(target);
       if(rect.top<0||rect.bottom>innerHeight||Math.abs(rect.top-first.top)>60)
-        card.scrollIntoView({block:'start',behavior:still?'instant':'smooth'});
+        card.scrollIntoView({block:'start',behavior:'instant'});
     }
     if(still)return;
     const last=box(target);
     if(!last.width)return;
+    // A segunda coluna passa para uma linha própria. Mantenha o efeito
+    // visível mesmo quando a mudança de linha deslocar a janela inteira.
+    if(mobile.matches){
+      first.y=Math.max(0, Math.min(innerHeight-first.height, last.top+(last.height-first.height)/2));
+
+    }
     const start=closing?last:first,end=closing?first:last;
     const origin=box(grid),layer=document.createElement('div');
     const state=active={layer,animations:[]};
@@ -141,7 +175,7 @@
       const group=document.createElement('div');place(group,start);
       if(closing){place(paper,end);layer.append(paper);paper.scrollTop=back.scrollTop}
       layer.append(group);group.append(portrait);
-      const draw=effects(group,portrait,start.width,start.height);
+      const draw=effects(group,portrait,start.width,start.height,img);
       const animate=(node,frames,options={})=>{
         const a=node.animate(frames,{duration:1000,fill:'both',direction:closing?'reverse':'normal',...options});
         state.animations.push(a);
@@ -162,6 +196,10 @@
       neighbors.forEach((node,i)=>{
         const a=old[i],b=finalRects[i];
         if(!b.width||!b.height)return;
+        if(mobile.matches){
+          animate(node,[{opacity:.65},{opacity:1}],settings);
+          return;
+        }
         const from={transform:'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px)',opacity:1};
         const to={transform:'translate(0,0)',opacity:1};
         if(!mobile.matches){
@@ -170,11 +208,11 @@
         }
         animate(node,[from,{offset:.52,opacity:.47},to],settings);
       });
-      const clock=state.animations[0];
-      clock.onfinish=()=>{if(active===state)stop()};
+      const began=performance.now();
+
       function frame(){
         if(active!==state)return;
-        const v=clamp((clock.currentTime||0)/1000),t=closing?1-v:v;
+        const v=clamp((performance.now()-began)/1000),t=closing?1-v:v;
         if(v>=1||!card.isConnected||card.classList.contains('hidden'))return stop();
         const shift=smooth((t-.06)/.59);
         group.style.transform='translate('+(-dx*shift)+'px,'+(-dy*shift)+'px)';

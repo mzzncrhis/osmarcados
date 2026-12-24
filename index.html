@@ -685,10 +685,10 @@
 #sheetPane iframe{border:0;width:100%;height:100%;display:block}#sheetPane button{position:absolute;top:12px;right:12px}
 body:has(#sheetPane[open]){overflow:hidden}
 </style><link rel="stylesheet" href="assets/estandartes/catalogo.css">
-<link rel="stylesheet" href="assets/estandartes/ruptura.css">
-<script defer src="assets/estandartes/ruptura.js"></script>
+<link rel="stylesheet" href="assets/estandartes/ruptura.css?v=2">
+
 </head>
-<body><nav id="players" aria-label="Área do jogador"><button type="button" id="playersButton" aria-expanded="false" aria-controls="playersPanel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4z M9 4v16 M12 9h5 M12 13h4"/></svg>Jogador</button><div id="playersPanel" hidden><button type="button" class="fullsheet" id="sheetOpen" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5z M9 9a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M8 17q4 -7 8 0"/></svg>Minha ficha</button><button type="button" class="fullsheet" id="guiaOpen" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0 -8a4 4 0 1 0 0 8 M2 21v-2q0 -5 7 -5q3 0 4 1 M18 12v8 M14 16h8"/></svg>Criar personagem</button></div></nav><button id="masterOpen" class="fullsheet" aria-label="Central do Mestre" title="Central do Mestre" aria-haspopup="dialog"></button>
+<body><nav id="players" aria-label="Área do jogador"><button type="button" id="playersButton" aria-expanded="false" aria-controls="playersPanel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4z M9 4v16 M12 9h5 M12 13h4"/></svg>Jogador</button><div id="playersPanel" hidden><button type="button" class="fullsheet" id="sheetOpen" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5z M9 9a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M8 17q4 -7 8 0"/></svg>Minha ficha</button><button type="button" class="fullsheet" id="guiaOpen" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0 -8a4 4 0 1 0 0 8 M2 21v-2q0 -5 7 -5q3 0 4 1 M18 12v8 M14 16h8"/></svg>Criar personagem</button><label class="motion-setting">Animação da Marca<select id="rupturaMode"><option value="auto">Sistema</option><option value="on">Ativada</option><option value="off">Desativada</option></select></label></div></nav><button id="masterOpen" class="fullsheet" aria-label="Central do Mestre" title="Central do Mestre" aria-haspopup="dialog"></button>
 
 <header class="header campanha">
   <img class="marca" src="assets/estandartes/marca.webp" alt="">
@@ -1000,6 +1000,7 @@ body:has(#sheetPane[open]){overflow:hidden}
 </div><!-- end carousel-wrap -->
 
 <div class="pagination" id="pagination"></div>
+<script src="assets/estandartes/ruptura.js?v=2"></script>
 
 <section id="vinculos-draconicos" aria-label="Vínculos Dracônicos" hidden></section>
 <script>

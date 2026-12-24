@@ -9,3 +9,6 @@
 #party-grid .ruptura-layer .card-front{display:flex;position:absolute;inset:0;width:100%;height:100%}
 #party-grid .ruptura-layer .card-back{display:flex}
 #party-grid .ruptura-layer canvas{mix-blend-mode:screen}
+
+#playersPanel .motion-setting{display:grid;gap:7px;border-top:1px solid #af82412e;padding:12px;color:#f2e3c8;font:15px Georgia,serif}
+#rupturaMode{background:#160e11;color:#edd3a4;font:16px Georgia,serif;padding:8px;border:1px solid #775b39;border-radius:4px;width:100%;min-height:42px}
