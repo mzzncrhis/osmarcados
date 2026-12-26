@@ -92,30 +92,16 @@ body:has(#players){padding:0 0 2rem;background:#080607}
   #party-grid .char-card-outer,#party-grid .char-card-inner,#party-grid .char-image-wrap img{animation:none;transition:none}
 }
 
-/* Aeryn e Nix — espaço para a magia acima do nome. */
-#party-grid .char-image-wrap:has(> img[src$="/aeryn.png"]) {
-  display:flex;
-  justify-content:center;
-  align-items:flex-start;
-  background:#110708;
-}
-#party-grid .char-image-wrap:has(> img[src$="/aeryn.png"])::before {
-  display:block;
-  inset:-3% -8% 15%;
-  background:url("aeryn-nix.webp") center/100% 100% no-repeat;
-  filter:blur(7px);
-  opacity:1;
-  z-index:0;
-}
+/* Aeryn em primeiro plano, com Nix junto à base do retrato. */
 #party-grid .char-image-wrap > img[src$="/aeryn.png"] {
   content:url("aeryn-nix.webp");
-  position:relative;
-  width:auto;
-  height:78%;
+  width:115%;
+  height:100%;
   max-width:none;
-  flex:none;
-  mask-image:linear-gradient(to right, transparent, black 9%, black 91%, transparent);
+  margin-left:-7.5%;
+  object-fit:cover;
+  object-position:50% 0;
 }
 #party-grid .char-image-wrap:has(> img[src$="/aeryn.png"])::after {
-  background:linear-gradient(transparent 64%,#11070830 69%,#110708 78%,#26090b);
+  background:linear-gradient(transparent 59%,#11070830 70%,#110708ed 81%,#26090b);
 }
