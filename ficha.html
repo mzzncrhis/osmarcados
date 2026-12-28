@@ -15,7 +15,128 @@ header{position:sticky;top:0;z-index:6;background:#281919;padding:8px;flex-wrap:
 @media(max-width:660px){#entry{grid-template-columns:repeat(2,minmax(0,1fr))}header{gap:4px}nav{gap:4px;width:100%}nav button{padding:9px 5px;font-size:14px;flex:auto}#status{min-width:100%;text-align:center;font-size:14px}.editorLine{grid-template-columns:1.2fr 1fr;gap:4px}#entry .editorLine label{font-size:12px}.ids label:first-child input{font-size:clamp(19px,5.6vw,28px)}.ids input{min-width:0;padding:0}.ids label:last-child{display:none}.stat small{font-size:9px}.skill{font-size:13px}.skill span:nth-child(2){font-size:19px}.skill span+span{font-size:17px}.resource strong{font-size:21px}.numbers small{letter-spacing:0}.resource .buttons{gap:3px}.buttons button{padding:8px 4px}.stat span{font-size:20px}main{padding:22px}.log{font-size:15px}.quick button{font-size:14px}}
 </style><style>.gattack{padding:9px 5px;border-bottom:1px solid #a9824e77;overflow-wrap:anywhere;line-height:1.45}.gattack summary{font-weight:bold;cursor:pointer}.gattack summary:hover{text-decoration:underline}.gattack p{margin:6px 0}.gattack[open]{padding-bottom:15px}</style>
 <style>#openChallenges{background:#502631;color:#ffe1a6;border-radius:4px}#openChallenges:hover,#openChallenges:focus-visible{background:#743241}#openChallenges:before{content:'✦';margin-right:6px}@media(max-width:660px){#tools:has(#openChallenges){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#tools:has(#openChallenges) button{font-size:13px;min-height:39px;padding:5px 2px}#openChallenges:before{display:none}#tools:has(#openChallenges):not(:has(:nth-child(6))) #openChallenges{grid-column:span 2}}</style><style>.gattack{padding:9px 5px;border-bottom:1px solid #a9824e77;overflow-wrap:anywhere;line-height:1.45}.gattack summary{font-weight:bold;cursor:pointer}.gattack summary:hover{text-decoration:underline}.gattack p{margin:6px 0}.gattack[open]{padding-bottom:15px}</style><header><div role=status id=status>Abrir pelo site Os Marcados</div><nav id=tools></nav></header>
-<main hidden><div class=title>Tormenta20</div><div id=view></div><div id=log class=log aria-live=polite></div></main>
+<style>body:has(#t20g[open]){overflow:hidden}
+#t20g{color-scheme:dark;position:fixed;inset:0;margin:auto;padding:0;width:100%;height:100dvh;max-width:100%;max-height:100dvh;border:none;background:#121216;color:#ebe8ed;font:15px/1.5 system-ui,sans-serif;letter-spacing:0;text-align:left}
+#t20g[open]{display:flex;flex-direction:column}
+#t20g *{box-sizing:border-box;text-transform:none;letter-spacing:normal}
+#t20g :is(input,select,button,textarea){border:1px solid #424149;border-radius:8px;color:#f2edf2;background:#23232a;font:inherit;padding:10px 13px;max-width:100%;min-width:0}
+#t20g :is(select,input,textarea){width:100%;background:#141419;margin-top:6px;font-size:16px}
+#t20g input[type=checkbox]{width:auto;accent-color:#debc85}
+#t20g label{display:block;margin:12px 0;font-weight:500}
+#t20g button,#t20g summary{cursor:pointer;font-size:14px;font-weight:550}
+#t20g button:hover:not(:disabled),#t20g button[aria-pressed=true],#t20g .current{background:#442b34;border-color:#9b7066;color:#ffdaad}
+#t20g button.primary{background:#e2bc86;color:#211710;border-color:#e2bc86}
+#t20g button:disabled{opacity:.48;cursor:default}
+#t20g [aria-pressed=true]:before{content:'✓  '}
+#t20g :focus-visible{outline:2px solid #ffde9d;outline-offset:2px}
+#t20g .gtop,#t20g .gbottom,#t20g .gline,#t20g .gchips{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#t20g .gtop,#t20g .gbottom{background:#19191f;padding:12px 3vw;justify-content:space-between;border-block:1px solid #33323b}
+#t20g .gtop span,#t20g p,#t20g output{color:#bdbbc6}
+#t20g output{font-size:13px;display:block}
+#t20g .gbottom{justify-content:flex-end;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#t20g .gbottom [data-act=back]{margin-right:auto}
+#t20g .ggrid{flex:1;display:grid;grid-template-columns:215px minmax(0,1fr);min-height:0}
+#t20g .gsteps{display:flex;flex-direction:column;gap:6px;padding:28px 14px;overflow:auto;background:#19191e;border-right:1px solid #302f37}
+#t20g .gsteps button{background:none;text-align:left;white-space:pre;border-color:transparent;color:#c4c1cb}
+#t20g .gsteps .current{background:#402730;color:#ffdaad}
+#t20g .gscroll{overflow:auto;scrollbar-gutter:stable}
+#t20g .gmain{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 276px;gap:3vw;align-items:start;padding:38px 3vw}
+#t20g .gsum,#t20g section{background:#1c1c22;border:1px solid #33333d;padding:18px;border-radius:12px;margin:16px 0;overflow-wrap:anywhere}
+#t20g .gsum{position:sticky;top:22px;margin:0;max-height:70dvh;overflow:auto}
+#t20g h2,#t20g h3{font:650 28px/1.25 system-ui;color:#f4eff1;text-align:left;margin:8px 0}
+#t20g h3{font-size:18px}
+#t20g small{font:600 11px system-ui;color:#d6b17f;letter-spacing:1.3px}
+#t20g fieldset{border:0;min-width:0;margin:0;padding:0}
+#t20g p{margin:10px 0 16px;white-space:pre-line;overflow-wrap:anywhere}
+#t20g .gfields,#t20g .gnums,#t20g .gmods,#t20g .gat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+#t20g .gnums,#t20g .gmods{grid-template-columns:repeat(3,1fr);gap:7px;text-align:center;font-size:12px;margin:14px 0;color:#bdbbc6}
+#t20g .gnums div,#t20g .gmods div{background:#141419;border-radius:6px;padding:8px 2px}
+#t20g .gnums b,#t20g .gmods b{display:block;font-size:18px;color:#f2cc97}
+#t20g .gmods b{color:#eae7ef;font-size:15px}
+#t20g .gat{grid-template-columns:1.1fr 1.4fr .65fr .65fr;align-items:center;text-align:center;gap:8px 4px}
+#t20g .gat button{padding:8px 10px}
+#t20g .gat strong{display:inline-block;width:26px}
+#t20g .roll,#t20g .warn{white-space:pre-wrap;display:block;width:100%;margin:8px 0;text-align:left}
+#t20g .warn,#t20g #gissues p{color:#ffc79d}
+#t20g details,#t20g .gline{margin:14px 0}
+#t20g .gmanage{margin:0 auto;width:min(800px,100%);padding:24px;overflow:auto}
+#t20g .gmanage .gline{justify-content:space-between}
+#t20g[aria-busy=true] .ggrid,#t20g[aria-busy=true] .gmanage{pointer-events:none;opacity:.72}
+@media(max-width:950px){
+#t20g .ggrid{display:flex;flex-direction:column}
+#t20g .gsteps{flex-direction:row;flex:none;padding:7px}
+#t20g .gmain{display:flex;flex-direction:column;padding:16px;gap:16px}
+#t20g .gpanel,#t20g .gsum{width:100%}
+#t20g .gsum{position:static;order:-1;padding:10px}
+#t20g .gsum :is(h3,p,small){display:none}
+#t20g .gsum details p{display:block}
+#t20g .gmods,#t20g .gnums{margin:3px 0}
+#t20g .gnums div{padding:4px}
+#t20g .gnums b{display:inline;margin-left:5px;font-size:15px}
+#t20g .gmods{grid-template-columns:repeat(6,1fr)}
+#t20g .gsum details{margin:3px 0}
+#t20g .gsteps button{padding:7px}
+#t20g .gscroll{scrollbar-gutter:auto}
+}
+@media(max-width:550px){
+#t20g .gtop span{display:none}
+#t20g .gtop,#t20g .gbottom{padding:8px;gap:5px}
+#t20g .gtop output{max-width:42vw;font-size:11px}
+#t20g button,#t20g .gbottom button{font-size:13px;padding:9px}
+#t20g .gfields{display:block}
+#t20g .gat{font-size:12px;grid-template-columns:1fr 110px 38px 39px}
+#t20g .gat select{padding:7px 2px;font-size:14px}
+#t20g .gmanage{padding:14px}
+#t20g h2{font-size:22px}
+#guiaOpen.fullsheet,#sheetOpen.fullsheet,#portal{padding:8px 6px;font-size:11px;letter-spacing:0}
+}
+#t20g .gsteps button{flex:none}
+#t20g .gsteps{scrollbar-width:thin}
+#t20g .gpanel{min-width:0;overflow-wrap:anywhere}
+@media(max-width:550px){#t20g .gsteps button{padding:8px 11px}#t20g .gsum{padding:8px}#t20g .gsum .gmods div{padding:4px}}
+#t20g .gopts,#t20g .gmagic{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,218px),1fr));align-items:stretch;margin:14px 0}
+#t20g .gmagic{display:block;max-height:440px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:3px 5px 4px 2px}
+#t20g .gspell,#t20g .gopts button{width:100%;white-space:normal;text-align:left;line-height:1.45;padding:12px;border-color:#43404a;background:#222229}
+#t20g .gspell{margin-bottom:8px}
+#t20g .gspell span,#t20g .gopts span,#t20g .gspell em{display:block;color:#d4cfd8;font:400 14px/1.4 system-ui;margin-top:5px}
+#t20g .gspell small{float:right;font-size:12px}
+#t20g .gspell em,#t20g .gspell span:first-of-type{color:#bfb7c6;font-size:12px}
+#t20g .gspell[aria-pressed=true],#t20g .gopts button[aria-pressed=true]{background:#432830;border-color:#d7a46c}
+#t20g .gspell:disabled,#t20g .gopts button:disabled{opacity:.75}
+#t20g .gtrait{line-height:1.55;margin-top:9px;color:#d0cbd5;font-size:14px}
+#t20g .gtrait b{color:#f4d19e}
+#t20g .gfilter{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px}
+#t20g .gfilter :is(input,select){font-size:14px;padding:10px 6px}
+#t20g .gchosen{display:flex;flex-wrap:wrap;gap:6px}
+#t20g .gchosen button{background:#463238;color:#ffe2b9}
+#t20g fieldset,#t20g label,#t20g .gpanel{min-width:0}
+#t20g select{overflow:hidden;text-overflow:ellipsis}
+#t20g [hidden]{display:none!important}
+@media(max-width:620px){#t20g .gfilter{grid-template-columns:1fr 1fr}#t20g .gfilter input{grid-column:span 2}#t20g .gmagic{max-height:44dvh}#t20g .gopts{grid-template-columns:100%}#t20g section{padding:12px}}
+#t20g .grule{margin:10px 0;padding:12px 14px;border:1px solid #49414a;border-left:3px solid #c09964;background:#222127;color:#e6e0db;border-radius:8px;font-size:14px;line-height:1.55;overflow-wrap:anywhere;min-width:0}
+#t20g .grule strong{display:block;color:#f6d39d;font-size:15px;margin-bottom:4px}
+#t20g .grule small{display:block;font-size:13px;letter-spacing:0;text-transform:none;color:#c5bccf;margin-bottom:6px}
+#t20g .greference{margin:12px 0}#t20g .greference summary{color:#f6d39d;cursor:pointer}#t20g [data-custompower][hidden]{display:none!important}
+#t20g .gspell span,#t20g .gopts span{white-space:normal;overflow-wrap:anywhere;display:block;line-height:1.48}#t20g .gspell,#t20g .gopts button{height:auto;white-space:normal}#t20g .gspell:disabled{opacity:.74}
+#t20g .final14{max-width:850px;margin:auto;padding:20px 4vw 48px}
+#t20g .final14 details{border:1px solid #484047;background:#1d1c22;border-radius:10px;margin:10px 0;padding:14px;overflow-wrap:anywhere}
+#t20g .final14 summary{color:#ebca96;font-weight:600}
+#t20g #entry{display:block}
+#t20g #entry label,#t20g #entry span{display:block;color:#ede8df;font:14px system-ui}
+#t20g #entry .editorLine{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1fr));align-items:center;gap:10px;border-bottom:1px solid #444}
+#t20g #entry fieldset.editorLine{display:block;padding:16px 0}
+#t20g #entry input[readonly]{opacity:.7}
+#t20g #entry textarea{min-height:105px}
+#t20g .evline{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;border-bottom:1px solid #47424a;padding:6px 0;overflow-wrap:anywhere}
+#t20g .evline strong{color:#f4cf90}
+#t20g .gpanel h2:before,#t20g .gpanel h2:after{display:none}
+#t20g .gpanel h2{border:none}
+@media(max-width:550px){#t20g #entry .editorLine{grid-template-columns:1fr 1fr}#t20g .final14{padding:10px}#t20g .gbottom button{flex:auto}}
+#t20g .now14{font-weight:600;color:#ddbc86;font-size:13px}
+#t20g .gnums div{min-width:0;overflow-wrap:anywhere}
+#t20g .gpanel [data-act=adjust]{width:100%;border-color:#856747;color:#e4c498}
+@media(max-width:550px){#t20g .gtop [data-act=secrets]{padding:6px;font-size:12px}#t20g .gtop output:has(+ [data-act=secrets]):not(:empty){order:3;max-width:100%}#t20g .gnums b{display:block}}
+</style><main hidden><div class=title>Tormenta20</div><div id=view></div><div id=log class=log aria-live=polite></div></main>
 <script>
 const $=s=>document.querySelector(s),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 let preview=false,d,who,rev,persist,leave,exit,dirty=false,busy=false,editing=false,fight=false,snapshot,undo,idx=-1,picture,fallback
@@ -34,7 +155,7 @@ const defense=()=>10+(d.guard===6?0:d.attrs[d.guard])+d.armor+d.shield+d.bonus
 const roll=(name,n)=>{const r=1+Math.floor(Math.random()*20);log(name+' · d20 ('+r+') '+sign(n)+' = '+(n+r))}
 const button=(label,action,cls='action')=>'<button type="button" class="'+cls+'" onclick="'+action+'">'+label+'</button>'
 function log(text=''){$('#log').innerHTML=text?'<span>'+esc(text)+'</span>'+(undo?button('Desfazer','restore()'):''):''}
-function status(text){$('#status').textContent=text||who+' · '+(dirty?'Alterações pendentes':rev?(preview?'Prévia privada':'Ficha salva'):'Revisar ficha inicial')}
+function status(text){if(editing&&$('#t20g output'))$('#t20g output').textContent=text||'Alterações pendentes';$('#status').textContent=text||who+' · '+(dirty?'Alterações pendentes':rev?(preview?'Prévia privada':'Ficha salva'):'Revisar ficha inicial')}
 let challengeAccess=null
 function bar(){
  status()
@@ -88,11 +209,42 @@ const sel=(name,value,extra=false)=>'<select name="'+name+'">'+[...mod,...extra?
 function spellForm(s){
  return '<fieldset class="wide editorLine">'+textField('Magia','spell',s.name)+numField('Custo em PM','cost',s.cost,0)+textField('Dano, alcance, duração, resistência e efeitos','description',s.desc,true)+button('Remover magia','removeSpell(this)')+'</fieldset>'
 }
-function removeSpell(b){b.closest('fieldset').remove();mark()}
-function addSpellRow(){const b=$('#more');b.insertAdjacentHTML('beforebegin',spellForm({name:'',cost:1,desc:''}));b.previousElementSibling.querySelector('input').focus();mark()}
-function edit(){
- snapshot=structuredClone(d);snapshot.pending=dirty;editing=true;document.body.classList.remove('fight');bar();log()
- $('#view').innerHTML=`<form id=entry><h2>${esc(who)}</h2>
+function removeSpell(b){touched=true;b.closest('fieldset').remove();mark()}
+function addSpellRow(){touched=true;const b=$('#more');b.insertAdjacentHTML('beforebegin',spellForm({name:'',cost:1,desc:''}));b.previousElementSibling.querySelector('input').focus();mark()}
+let reviewBase,stopEditor,touched=false,opening=false
+async function edit(){
+ if(editing||busy||opening)return
+ opening=true
+ const engine=await importRules
+ opening=false
+ if(!engine){status('Não foi possível abrir o editor. Reabra a ficha.');return}
+ snapshot=structuredClone(d);snapshot.pending=dirty
+ editing=true;touched=false;bar()
+ const restoreSheet=()=>{d=structuredClone(snapshot);dirty=d.pending;delete d.pending;reviewBase=null;touched=false}
+ const editor={
+ d:structuredClone(d),who,challenges:challengeAccess,
+ track(hasChanges){dirty=snapshot.pending||hasChanges},
+ cancel(){
+ if(busy||((dirty&&!snapshot.pending||touched||changedSteps)&&!confirm('Descartar as alterações desta edição?')))return false
+ restoreSheet();editing=false;stopEditor=null;render();return true
+ },
+ review(next,root,back,close){
+ d=next;reviewBase=structuredClone(next);stopEditor=close;touched=false
+ mountReview()
+ $('#return14').onclick=()=>{
+ if(busy||touched&&!confirm('Descartar os ajustes finais e voltar às escolhas?'))return
+ restoreSheet();back()
+ }
+ }
+ }
+ let changedSteps=false
+ editor.track=v=>{changedSteps=v;dirty=snapshot.pending||v}
+ try{await engine.wizard({editor})}catch(err){restoreSheet();editing=false;$('#t20g')?.remove();render();status('Erro ao recuperar as escolhas. Reabra a ficha.');console.error(err)}
+}
+
+function mountReview(){
+
+ $('#form14').innerHTML=`<form id=entry><h2>${esc(who)}</h2>
  ${textField('Jogador','player')}${textField('Raça','race')}${textField('Classe e caminho','role')}${numField('Nível','level',d.level,1,20)}
  <h2>Atributos</h2>${mod.map((x,i)=>numField(x,'att'+i,d.attrs[i],-99,99)).join('')}
  <h2>Recursos e defesa</h2>${numField('PV máximos','hpMax',d.hpMax,1)}${numField('PV atuais','hp')}${numField('PM máximos','mpMax',d.mpMax,0)}${numField('PM atuais','mp',d.mp,0)}
@@ -103,13 +255,21 @@ function edit(){
  <h2>Perícias</h2><p>Marque os treinos e ajuste o atributo de cada teste. A penalidade de armadura entra em Acrobacia, Furtividade e Ladinagem.</p>
  ${names.map((n,i)=>{const s=d.skills[i];return '<div class="wide editorLine"><span>'+n+' <b id=t'+i+'></b></span><label>Atributo'+sel('a'+i,s.a)+'</label><label><input type=checkbox name=tr'+i+(s.t?' checked':'')+'> Treinada</label>'+numField('Outros','b'+i,s.b)+'</div>'}).join('')}
  <h2>Anotações</h2>${textField('Poderes e habilidades','powers',d.powers,true)}${textField('Inventário e dinheiro','bag',d.bag,true)}${textField('Origem, divindade, história e notas','notes',d.notes,true)}
- <button class="wide highlight">Salvar ficha</button></form>`
+ </form>`
  const form=$('#entry')
- if(rev&&!preview)form.elements.level.readOnly=true
- if(d.progress&&!d.progress.legacy)form.elements.role.readOnly=true
- form.oninput=()=>{mark();collect()}
+ form.elements.level.readOnly=true
+ if(d.builder){form.elements.role.readOnly=true;form.elements.race.readOnly=true}
+ form.oninput=()=>{touched=true;mark();collect()}
  form.onsubmit=e=>{e.preventDefault();save()}
- collect();scrollTo(0,0)
+ form.querySelectorAll('button').forEach(b=>b.type='button')
+ const sections=[]
+ for(const node of [...form.children]){
+ if(node.tagName==='H2'){
+ const section=document.createElement('details');const title=document.createElement('summary');title.textContent=node.textContent;section.append(title);node.replaceWith(section);sections.push(section);section.open=sections.length===1
+ }else sections.at(-1).append(node)
+ }
+ form.addEventListener('invalid',e=>{e.target.closest('details').open=true},true)
+ collect()
 }
 function collect(){
  const f=new FormData($('#entry')),num=k=>Number(f.get(k))
@@ -125,7 +285,7 @@ function cancelEdit(){
  if(dirty&&!confirm('Descartar as edições deste formulário?'))return
  dirty=snapshot.pending;delete snapshot.pending;d=snapshot;editing=false;render();scrollTo(0,0)
 }
-function lock(flag){busy=flag;$('#view').inert=flag;$('#tools').inert=flag}
+function lock(flag){busy=flag;if($('#t20g'))$('#t20g').inert=flag;$('#view').inert=flag;$('#tools').inert=flag}
 async function save(){
  if(busy)return
  if(editing){
@@ -139,11 +299,12 @@ async function save(){
  lock(true);status('Salvando…')
  try{
  const payload=structuredClone(d)
- if(editing&&rules13&&$('#entry [data-e]'))rules13.equipmentSave(payload,$('#entry'),snapshot)
+ if(editing&&rules13&&$('#entry [data-e]'))rules13.equipmentSave(payload,$('#entry'),reviewBase)
+ if(payload.builder)payload.builder.s.player=payload.player
  const v=await persist(rev,payload)
  d=payload
  if(v!==rev+1)throw Error()
- rev=v;editing=dirty=false;undo=null;idx=-1;render();scrollTo(0,0);status((preview?'Prévia atualizada · ':'Ficha salva · ')+who)
+ if(editing){stopEditor?.();stopEditor=null;reviewBase=null}rev=v;editing=dirty=false;undo=null;idx=-1;render();scrollTo(0,0);status((preview?'Prévia atualizada · ':'Ficha salva · ')+who)
  }catch(e){status(e.code==='P0002'?'Ficha alterada em outro dispositivo. Copie as edições e reabra a ficha.':e.code==='23514'?'Ficha muito grande. Reduza as anotações.':'Erro ao salvar. Confira a conexão e tente novamente.')}
  finally{lock(false)}
 }
@@ -151,7 +312,7 @@ window.hasChanges=()=>busy||dirty
 window.canLeave=()=>!busy&&(!dirty||confirm('Fechar e descartar as alterações não salvas?'))
 window.onkeydown=e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){e.preventDefault();leave()}}
 let rules13,evoRpc
-const importRules=import('./guia.mjs?v=13').then(m=>{rules13=m;if(d&&!editing)render();return m}).catch(e=>{console.error(e);return null})
+const importRules=import('./guia.mjs?v=14').then(m=>{rules13=m;if(d&&!editing)render();return m}).catch(e=>{console.error(e);return null})
 async function advanceLevel(){
  if(busy||editing||dirty){status('Salve a ficha antes de evoluir.');return}
  const rules=await importRules
