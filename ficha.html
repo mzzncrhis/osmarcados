@@ -9,12 +9,12 @@ main:before,main:after{content:'';position:absolute;inset:0;z-index:-1;pointer-e
 .columns{gap:24px}.numbers{grid-template-columns:repeat(3,1fr);text-align:center}.numbers b,.tests b{display:block}.numbers div{border:1px solid;border-radius:0 0 50% 50%;padding:7px 0}.numbers small{font-size:10px}.spell,.skill,.legend{width:100%;display:grid;align-items:center;border-bottom:1px solid var(--linha);text-align:left;padding:6px 3px}.spell{grid-template-columns:38px 1fr auto;gap:4px}.spell svg{width:32px}.spell small{font-size:9px;letter-spacing:.5px}.skill,.legend{grid-template-columns:2.6fr repeat(5,1fr);text-align:center}.legend{font-size:10px;letter-spacing:0;background:#382622;color:#fff5df}.skill span:first-child,.legend span:first-child{text-align:left;padding-left:4px}.skill span+span{font:21px pena;line-height:1;border-left:1px solid #71503b66}.skill span:nth-child(2){color:#832128;font-size:24px}.skill:hover span{color:inherit}.log{margin-top:18px;border-block:1px solid var(--linha);padding:10px;color:#641a20;font-style:italic;position:static;background:#f4e9d0}.fight .log{position:sticky;bottom:0}.log button,.highlight,.buttons button{background:var(--vinho);color:white;padding:7px 10px}.buttons input{width:52px;text-align:center;border-bottom:1px solid}.buttons{margin-top:10px}.tests{grid-template-columns:repeat(4,1fr)}.tests button{padding:10px}.fight .layout,.fight .columns{display:block}.fight aside,.fight .ids,.fight .attributes,.fight .stats,.fight .skills,body:not(.fight) .battle,body:not(.fight) .combat-only{display:none}.avatar{width:56px}.fight .battle.row{justify-content:start;gap:14px}h3{margin:9px 0}.detail{line-height:1.5}.sheet{padding:12px;border:1px solid var(--linha)}footer{padding-inline:10px}
 @media(max-width:850px){header{padding:10px;font-size:15px;letter-spacing:0}nav button{padding:8px}.columns{grid-template-columns:1fr;gap:0}.layout{gap:14px}main{padding:26px}.title{margin:0 0 10px;font-size:18px}.stats{gap:4px}.pair{gap:6px}.resource{padding:6px}.resource small{letter-spacing:0}}
 @media(max-width:660px){.layout{display:block}aside{float:left;width:35%;margin:0 12px 10px 0}.ids{grid-template-columns:1fr 30%;gap:5px}.ids label:nth-child(3){grid-column:1;grid-row:2}.ids label:nth-child(4){grid-column:span 2}.ids label:last-child{display:none}.ids input{font-size:23px}.ids label:first-child input{font-size:33px}.attributes{clear:both}.stat span{font-size:24px}.stat small{font-size:10px;letter-spacing:0}.resource .row,.buttons{flex-wrap:wrap;justify-content:center}.resource strong{font-size:24px}.resource small{font-size:10px}.buttons input{order:-1;width:100%}.buttons button{font-size:14px;padding:8px 6px}.tests{grid-template-columns:repeat(2,1fr)}.spell small{max-width:68px}.skill,.legend{grid-template-columns:2.4fr 1fr .8fr 1fr 1fr 1fr}.skill{font-size:14px}.legend{font-size:9px}.skill span+span{font-size:18px}header{font-size:13px}nav{font-size:14px}.title{letter-spacing:1px}.row h3{font-size:16px}.highlight{font-size:14px}}
-</style>
+</style><style>.gattack{padding:9px 5px;border-bottom:1px solid #a9824e77;overflow-wrap:anywhere;line-height:1.45}.gattack summary{font-weight:bold;cursor:pointer}.gattack summary:hover{text-decoration:underline}.gattack p{margin:6px 0}.gattack[open]{padding-bottom:15px}</style>
 <style>
 header{position:sticky;top:0;z-index:6;background:#281919;padding:8px;flex-wrap:wrap}nav{flex-wrap:wrap}nav button{padding:10px}#status{font:15px Georgia;letter-spacing:0;flex:1;min-width:110px}#save{background:#f4dab0;color:#40151a}button:disabled{opacity:.6;cursor:default}button{touch-action:manipulation}fieldset{border:0;padding:0;margin:0;min-width:0}#entry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#entry>*{min-width:0}#entry input:not([type=checkbox]),select,textarea{font:18px Georgia;background:#fff8e480;color:#262025;width:100%;min-width:0;border:1px solid #917659;padding:8px;display:block;border-radius:3px;margin-top:4px;cursor:text}textarea{min-height:96px;resize:vertical}#entry label{font:bold 13px Arial;align-self:end}.wide,#entry h2,#entry p{grid-column:1/-1}.ids input{cursor:default}.ink{line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.editorLine{display:grid;grid-template-columns:1.3fr repeat(3,1fr);align-items:center;gap:6px;border-bottom:1px solid #937759;padding:6px 0}.editorLine input[type=checkbox]{width:18px;height:18px;vertical-align:middle}.editorLine b{font:20px pena}.skill{min-height:39px}.spell{grid-template-columns:1fr auto;min-height:44px;overflow-wrap:anywhere}.sheet{overflow-wrap:anywhere}.sheet p{white-space:pre-wrap}.stat{min-width:0}.stat span{font-size:clamp(20px,4vw,32px)}.other{aspect-ratio:2/3;object-fit:cover;object-position:center 18%;border:6px double #c89944;outline:4px solid #281716}.note{background:#7a1b2310;padding:10px;border-left:3px solid #7a1b23;line-height:1.4;margin-bottom:14px}.quick{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}.quick button,.action{border:1px solid #875f48;padding:8px}.quick button{flex:1}.fight .tests{margin-bottom:12px}.fight .numbers{margin-bottom:8px}.fight .columns{display:block}.fight .skills,.fight .extra{display:none}.fight h2{margin:10px auto}.log{position:sticky;bottom:0;z-index:4;box-shadow:0 3px 8px #45231a30}.log:empty{display:none}.log button{margin-left:auto}.log span{overflow-wrap:anywhere}.ids label:first-child input{font-size:clamp(28px,4vw,44px)}#entry h2{margin:10px 0}#entry .action{font-size:15px}#entry p{margin:0;line-height:1.4}.combat-only{display:flex}.numbers div{min-width:0}.skill span{min-width:0;overflow-wrap:anywhere}#entry input:invalid{border-color:#a10000}.fight .title{display:none}
 @media(max-width:660px){#entry{grid-template-columns:repeat(2,minmax(0,1fr))}header{gap:4px}nav{gap:4px;width:100%}nav button{padding:9px 5px;font-size:14px;flex:auto}#status{min-width:100%;text-align:center;font-size:14px}.editorLine{grid-template-columns:1.2fr 1fr;gap:4px}#entry .editorLine label{font-size:12px}.ids label:first-child input{font-size:clamp(19px,5.6vw,28px)}.ids input{min-width:0;padding:0}.ids label:last-child{display:none}.stat small{font-size:9px}.skill{font-size:13px}.skill span:nth-child(2){font-size:19px}.skill span+span{font-size:17px}.resource strong{font-size:21px}.numbers small{letter-spacing:0}.resource .buttons{gap:3px}.buttons button{padding:8px 4px}.stat span{font-size:20px}main{padding:22px}.log{font-size:15px}.quick button{font-size:14px}}
-</style>
-<style>#openChallenges{background:#502631;color:#ffe1a6;border-radius:4px}#openChallenges:hover,#openChallenges:focus-visible{background:#743241}#openChallenges:before{content:'✦';margin-right:6px}@media(max-width:660px){#tools:has(#openChallenges){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#tools:has(#openChallenges) button{font-size:13px;min-height:39px;padding:5px 2px}#openChallenges:before{display:none}#tools:has(#openChallenges):not(:has(:nth-child(6))) #openChallenges{grid-column:span 2}}</style><header><div role=status id=status>Abrir pelo site Os Marcados</div><nav id=tools></nav></header>
+</style><style>.gattack{padding:9px 5px;border-bottom:1px solid #a9824e77;overflow-wrap:anywhere;line-height:1.45}.gattack summary{font-weight:bold;cursor:pointer}.gattack summary:hover{text-decoration:underline}.gattack p{margin:6px 0}.gattack[open]{padding-bottom:15px}</style>
+<style>#openChallenges{background:#502631;color:#ffe1a6;border-radius:4px}#openChallenges:hover,#openChallenges:focus-visible{background:#743241}#openChallenges:before{content:'✦';margin-right:6px}@media(max-width:660px){#tools:has(#openChallenges){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#tools:has(#openChallenges) button{font-size:13px;min-height:39px;padding:5px 2px}#openChallenges:before{display:none}#tools:has(#openChallenges):not(:has(:nth-child(6))) #openChallenges{grid-column:span 2}}</style><style>.gattack{padding:9px 5px;border-bottom:1px solid #a9824e77;overflow-wrap:anywhere;line-height:1.45}.gattack summary{font-weight:bold;cursor:pointer}.gattack summary:hover{text-decoration:underline}.gattack p{margin:6px 0}.gattack[open]{padding-bottom:15px}</style><header><div role=status id=status>Abrir pelo site Os Marcados</div><nav id=tools></nav></header>
 <main hidden><div class=title>Tormenta20</div><div id=view></div><div id=log class=log aria-live=polite></div></main>
 <script>
 const $=s=>document.querySelector(s),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -38,7 +38,7 @@ function status(text){$('#status').textContent=text||who+' · '+(dirty?'Alteraç
 let challengeAccess=null
 function bar(){
  status()
- $('#tools').innerHTML=(challengeAccess&&!preview?'<button type="button" id="openChallenges" aria-haspopup="dialog">Desafios secretos</button>':'')+(editing?button('Cancelar','cancelEdit()'):button(fight?'Ficha':'Combate','toggle()')+button('Editar ficha','edit()'))+'<button id=save onclick="save()">Salvar</button>'+(preview?'':button('Fechar','leave()')+button('Sair','exit()'))
+ $('#tools').innerHTML=(!preview&&!editing&&evoRpc?button('Subir de nível','advanceLevel()'):'')+(challengeAccess&&!preview?'<button type="button" id="openChallenges" aria-haspopup="dialog">Desafios secretos</button>':'')+(editing?button('Cancelar','cancelEdit()'):button(fight?'Ficha':'Combate','toggle()')+button('Editar ficha','edit()'))+'<button id=save onclick="save()">Salvar</button>'+(preview?'':button('Fechar','leave()')+button('Sair','exit()'))
 }
 document.getElementById('tools').addEventListener('click',e=>{if(e.target.id==='openChallenges'&&!busy)challengeAccess?.()})
 function mark(){dirty=true;status()}
@@ -68,7 +68,7 @@ function render(){
  <h2>Vitalidade</h2><div class=pair>${resource('hp','Vida')}${resource('mp','Mana')}</div></section></div>
  <div class=battle><h2>Testes rápidos</h2><div class=tests>${tests.map(i=>button(names[i]+'<b>'+sign(total(i)[0])+'</b>','test('+i+')','')).join('')}</div></div>
  <div class=columns><section><h2>Combate</h2><div class=numbers><div><small>Defesa</small><b>${defense()}</b></div><div><small>Iniciativa</small><b>${sign(total(12)[0])}</b></div><div><small>CD magia</small><b>${cd()}</b></div></div>
- <h2>Ataques</h2><div class=ink>${esc(d.attacks)||'Adicione seus ataques em Editar ficha.'}</div>
+ <h2>Ataques</h2>${rules13?rules13.sheetDetails(d):''}<div class=ink>${esc(String(d.attacks||'').split('\n').filter(v=>!rules13||!d.progress?.autoLines?.includes(v)).join('\n'))}</div>
  <h2>Magias</h2>${d.spells.map((s,i)=>button('<b>'+esc(s.name||'Magia')+'</b><small>'+s.cost+' PM</small>','spell('+i+')','spell')+(idx===i?'<div class=sheet><p>'+esc(s.desc)+'</p>'+button('Conjurar · '+s.cost+' PM',"cast("+i+")",'highlight')+'</div>':'')).join('')||'Nenhuma magia registrada.'}
  ${[['Poderes e habilidades','powers'],['Inventário','bag'],['Notas','notes']].map(([n,k])=>'<div class=extra><h2>'+n+'</h2><div class=ink>'+esc(d[k]||'—')+'</div></div>').join('')}
  </section><section class=skills><h2>Perícias</h2><div class=legend><span>Perícia</span><span>Total</span><span>½ Nv.</span><span>Atrib.</span><span>Treino</span><span>Outros</span></div>
@@ -98,13 +98,15 @@ function edit(){
  <h2>Recursos e defesa</h2>${numField('PV máximos','hpMax',d.hpMax,1)}${numField('PV atuais','hp')}${numField('PM máximos','mpMax',d.mpMax,0)}${numField('PM atuais','mp',d.mp,0)}
  <label>Atributo de defesa${sel('guard',d.guard,true)}</label>${numField('Armadura','armor')}${numField('Escudo','shield')}${numField('Outros na defesa','bonus')}${numField('Penalidade de armadura','penalty',d.penalty,0)}
  <label>Atributo de magia${sel('caster',d.caster)}</label>${numField('Outros na CD','dc')}
- <p id=summary></p>${textField('Ataques · acerto, dano, crítico e alcance','attacks',d.attacks,true)}
+ <p id=summary></p>${rules13?rules13.equipmentEditor(d):''}${textField('Ataques · acerto, dano, crítico e alcance','attacks',d.attacks,true)}
  <h2>Magias</h2>${d.spells.map(spellForm).join('')}<button type=button class="wide action" id=more onclick="addSpellRow()">+ Adicionar magia</button>
  <h2>Perícias</h2><p>Marque os treinos e ajuste o atributo de cada teste. A penalidade de armadura entra em Acrobacia, Furtividade e Ladinagem.</p>
  ${names.map((n,i)=>{const s=d.skills[i];return '<div class="wide editorLine"><span>'+n+' <b id=t'+i+'></b></span><label>Atributo'+sel('a'+i,s.a)+'</label><label><input type=checkbox name=tr'+i+(s.t?' checked':'')+'> Treinada</label>'+numField('Outros','b'+i,s.b)+'</div>'}).join('')}
  <h2>Anotações</h2>${textField('Poderes e habilidades','powers',d.powers,true)}${textField('Inventário e dinheiro','bag',d.bag,true)}${textField('Origem, divindade, história e notas','notes',d.notes,true)}
  <button class="wide highlight">Salvar ficha</button></form>`
  const form=$('#entry')
+ if(rev&&!preview)form.elements.level.readOnly=true
+ if(d.progress&&!d.progress.legacy)form.elements.role.readOnly=true
  form.oninput=()=>{mark();collect()}
  form.onsubmit=e=>{e.preventDefault();save()}
  collect();scrollTo(0,0)
@@ -136,7 +138,10 @@ async function save(){
  }
  lock(true);status('Salvando…')
  try{
- const v=await persist(rev,d)
+ const payload=structuredClone(d)
+ if(editing&&rules13&&$('#entry [data-e]'))rules13.equipmentSave(payload,$('#entry'),snapshot)
+ const v=await persist(rev,payload)
+ d=payload
  if(v!==rev+1)throw Error()
  rev=v;editing=dirty=false;undo=null;idx=-1;render();scrollTo(0,0);status((preview?'Prévia atualizada · ':'Ficha salva · ')+who)
  }catch(e){status(e.code==='P0002'?'Ficha alterada em outro dispositivo. Copie as edições e reabra a ficha.':e.code==='23514'?'Ficha muito grande. Reduza as anotações.':'Erro ao salvar. Confira a conexão e tente novamente.')}
@@ -144,8 +149,17 @@ async function save(){
 }
 window.hasChanges=()=>busy||dirty
 window.canLeave=()=>!busy&&(!dirty||confirm('Fechar e descartar as alterações não salvas?'))
-window.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();leave()}}
+window.onkeydown=e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){e.preventDefault();leave()}}
+let rules13,evoRpc
+const importRules=import('./guia.mjs?v=13').then(m=>{rules13=m;if(d&&!editing)render();return m}).catch(e=>{console.error(e);return null})
+async function advanceLevel(){
+ if(busy||editing||dirty){status('Salve a ficha antes de evoluir.');return}
+ const rules=await importRules
+ if(!rules||!evoRpc){status('Falha ao carregar as regras. Reabra a ficha.');return}
+ await rules.evolution({rpc:evoRpc,d,who,rev})
+}
 window.startSheet=(data,seed,write,close,logout)=>{
+ evoRpc=seed.evolutionRPC
  challengeAccess=seed.openChallenges;preview=!!seed.preview;who=data.nome;rev=data.versao;persist=write;leave=close;exit=logout
  const deck={'Julio Nagaita':'Julio','Lian':'Lian','Derek Tesla':'Derek','Rannir Curie':'Rannir','Aeryn Elaris':'Aeryn','Rico Patachoca':'Rico','Stiven Boscado':'Stiven'}
  const card=deck[who]
