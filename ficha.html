@@ -136,6 +136,20 @@ header{position:sticky;top:0;z-index:6;background:#281919;padding:8px;flex-wrap:
 #t20g .gnums div{min-width:0;overflow-wrap:anywhere}
 #t20g .gpanel [data-act=adjust]{width:100%;border-color:#856747;color:#e4c498}
 @media(max-width:550px){#t20g .gtop [data-act=secrets]{padding:6px;font-size:12px}#t20g .gtop output:has(+ [data-act=secrets]):not(:empty){order:3;max-width:100%}#t20g .gnums b{display:block}}
+body:has(#start15){min-height:100dvh;background:radial-gradient(ellipse at top,#3c2127,#131216 80%);color:#f1dfc3}
+main:has(#start15){background:none;box-shadow:none;border:0;padding:clamp(16px,4vw,50px);margin:3vh auto}
+main:has(#start15):before,main:has(#start15):after,main:has(#start15)>.title{display:none}
+#start15{display:grid;grid-template-columns:minmax(120px,30%) 1fr;align-items:center;gap:6%;font:16px/1.5 system-ui}
+#start15 img{width:100%;border-radius:12px;box-shadow:0 15px 45px #0009}
+#start15 small,#start15 a{color:#dcb583;font-size:13px}
+#start15 h1{font:700 clamp(28px,4vw,42px) Georgia;margin:10px 0}
+#start15 p,#start15 span{color:#d1c3bd}
+#start15 .startChoice{display:block;background:#271d22;color:#ffe4b2;width:100%;border:1px solid #856745;border-radius:12px;padding:18px;margin:12px 0;text-align:left;cursor:pointer}
+#start15 .startChoice:hover,#start15 .startChoice:focus-visible{border-color:#fed69c;background:#422934}
+#start15 b{font:700 20px Georgia}
+#start15 span{display:block;font:14px/1.5 system-ui;margin-top:4px}
+#msg15{display:block;color:#ffb597;margin:16px 0}
+@media(max-width:640px){#start15{display:block}#start15 img{width:70px;float:right;margin:0 0 8px 10px}#start15 .startChoice{clear:both}main:has(#start15){margin:0 auto}}
 </style><main hidden><div class=title>Tormenta20</div><div id=view></div><div id=log class=log aria-live=polite></div></main>
 <script>
 const $=s=>document.querySelector(s),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -181,7 +195,7 @@ function render(){
  const ids=[['Personagem',who],['Nível',d.level],['Raça',d.race],['Classe',d.role],['Jogador',d.player||'—']]
  const tests=[12,9,26,29]
  const resource=(k,label)=>'<div class="resource"><div class="row"><small>'+label+'</small><strong>'+d[k]+' <i>/ '+d[k+'Max']+'</i></strong></div><div class="track"><div class="fill" style="width:'+Math.max(0,d[k]*100/(d[k+'Max']||1))+'%"></div></div><div class="buttons combat-only">'+button(k==='hp'?'Dano':'Gastar',`amount('${k}',-1)`,'')+'<input required type=number aria-label="Quantidade de '+label+'" id=n'+k+' min=1 max=9999 value=1>'+button(k==='hp'?'Curar':'Recup.',`amount('${k}',1)`,'')+'</div></div>'
- $('#view').innerHTML=(!rev&&!fight?'<p class=note>Confira os valores da carta em <b>Editar ficha</b>. Marque as perícias treinadas e salve para registrar a ficha na sua conta.</p>':'')+
+ $('#view').innerHTML=
  `<div class="layout"><aside><img class="portrait" alt="${esc(who)}"></aside><section>
  <div class="battle row"><img class=avatar alt=""><h2>${esc(who)} · Nv. ${d.level}</h2></div>
  <div class=ids>${ids.map(([k,v])=>'<label><input readonly value="'+esc(v)+'"><small>'+k+'</small></label>').join('')}</div>
@@ -287,11 +301,12 @@ function cancelEdit(){
 }
 function lock(flag){busy=flag;if($('#t20g'))$('#t20g').inert=flag;$('#view').inert=flag;$('#tools').inert=flag}
 async function save(){
- if(busy)return
+ if(busy||!d||(!rev&&!preview&&!firstReview))return
  if(editing){
  const f=$('#entry')
- if(!f.reportValidity())return
+ if(!f.reportValidity()){status('Revise os campos indicados.');return}
  collect()
+ if(firstReview&&(!d.role.trim()||!d.race.trim())){status('Preencha raça e classe.');return}
  if(d.hp>d.hpMax||d.mp>d.mpMax){status('Os valores atuais excedem os máximos.');f.elements[d.hp>d.hpMax?'hp':'mp'].focus();return}
  const i=d.spells.findIndex(s=>!s.name.trim())
  if(i>=0){status('Informe o nome da magia ou remova a linha.');f.querySelectorAll('[name=spell]')[i].focus();return}
@@ -304,7 +319,7 @@ async function save(){
  const v=await persist(rev,payload)
  d=payload
  if(v!==rev+1)throw Error()
- if(editing){stopEditor?.();stopEditor=null;reviewBase=null}rev=v;editing=dirty=false;undo=null;idx=-1;render();scrollTo(0,0);status((preview?'Prévia atualizada · ':'Ficha salva · ')+who)
+ if(editing){stopEditor?.();stopEditor=null;reviewBase=null}firstReview=false;rev=v;editing=dirty=false;undo=null;idx=-1;render();scrollTo(0,0);status((preview?'Prévia atualizada · ':'Ficha salva · ')+who)
  }catch(e){status(e.code==='P0002'?'Ficha alterada em outro dispositivo. Copie as edições e reabra a ficha.':e.code==='23514'?'Ficha muito grande. Reduza as anotações.':'Erro ao salvar. Confira a conexão e tente novamente.')}
  finally{lock(false)}
 }
@@ -312,13 +327,74 @@ window.hasChanges=()=>busy||dirty
 window.canLeave=()=>!busy&&(!dirty||confirm('Fechar e descartar as alterações não salvas?'))
 window.onkeydown=e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){e.preventDefault();leave()}}
 let rules13,evoRpc
-const importRules=import('./guia.mjs?v=14').then(m=>{rules13=m;if(d&&!editing)render();return m}).catch(e=>{console.error(e);return null})
+const importRules=import('./guia.mjs?v=15').then(m=>{rules13=m;if(d&&!editing)render();return m}).catch(e=>{console.error(e);return null})
 async function advanceLevel(){
  if(busy||editing||dirty){status('Salve a ficha antes de evoluir.');return}
  const rules=await importRules
  if(!rules||!evoRpc){status('Falha ao carregar as regras. Reabra a ficha.');return}
  await rules.evolution({rpc:evoRpc,d,who,rev})
 }
+let firstReview=false
+function welcome(){
+ d=null;editing=dirty=firstReview=false;reviewBase=null;stopEditor=null
+ document.body.classList.remove('fight')
+ $('#status').textContent=who
+ $('#tools').innerHTML=button('Fechar','leave()')+button('Sair','exit()')
+ $('#view').innerHTML=`<div id="start15">
+ <img alt=""><div><small>Tormenta20 · Os Marcados</small>
+ <h1>${esc(who)}</h1><p>Você ainda não tem uma ficha ativa. Escolha como começar e confira os dados antes de salvar.</p>
+ <button class="startChoice" id="new15"><b>Criar do zero</b><span>Monte a ficha por etapas e escolha o nível atual do personagem.</span></button>
+ <button class="startChoice" id="pdf15"><b>Importar PDF</b><span>Use a ficha editável de Tormenta20 já preenchida. Até 25 MB.</span></button>
+ <input type="file" id="file15" hidden accept=".pdf,application/pdf">
+ <output role="status" id="msg15"></output><a href="./Ficha-T20.pdf" download>Baixar modelo em branco ↓</a>
+ </div></div>`
+ const img=$('#start15 img');img.onerror=()=>{if(fallback&&img.getAttribute('src')!==fallback)img.src=fallback;else img.hidden=true};if(picture||fallback)img.src=picture||fallback;else img.hidden=true
+ $('#pdf15').onclick=()=>$('#file15').click()
+ $('#file15').onchange=e=>{const file=e.target.files[0];e.target.value='';if(file)begin15(file)}
+ $('#new15').onclick=()=>begin15()
+}
+async function begin15(file){
+ if(busy||editing||opening)return
+ opening=true
+ const msg=$('#msg15')
+ msg.textContent=file?'Lendo PDF neste dispositivo…':'Abrindo o criador…'
+ try{
+ const engine=await importRules
+ if(!engine)throw Error('Não foi possível carregar o criador. Reabra a ficha.')
+ if(file){
+ const {readPDF}=await import('./cadastro.mjs?v=5')
+ const {d:sheet,nome}=await readPDF(file)
+ if(!sheet.race.trim()&&!sheet.role.trim()&&!sheet.attrs.some(Boolean)&&sheet.hpMax<=1)throw Error('O PDF parece estar em branco. Use o modelo preenchido ou escolha Criar do zero.')
+ if(nome&&nome.trim().toLowerCase()!==who.trim().toLowerCase()&&!confirm('O PDF está em nome de '+nome+'. Importar para '+who+'?')){msg.textContent='';return}
+ const root=document.createElement('dialog');root.id='t20g';root.setAttribute('aria-label','Importar ficha');document.body.append(root);root.showModal()
+ const close=()=>{root.close();root.remove()}
+ firstCheck(sheet,root,()=>{close();welcome()},close,true)
+ }else{
+ editing=true
+ await engine.wizard({onboard:{who,track:v=>{dirty=v},cancel:()=>{if(dirty&&!confirm('Descartar esta criação?'))return false;welcome();return true},review:firstCheck}})
+ }
+ msg.textContent=''
+ }catch(err){editing=false;msg.textContent=err.message||'Não foi possível abrir a ficha.'}
+ finally{opening=false}
+}
+function firstCheck(sheet,root,back,close,imported=false){
+ d=structuredClone(sheet);reviewBase=structuredClone(sheet)
+ stopEditor=close;editing=dirty=firstReview=true;touched=false
+ root.innerHTML=`<div class="gtop"><b>${esc(who)}</b><output role="status"></output></div>
+ <div class="gscroll"><div class="gpanel final14"><small>${imported?'PDF importado':'Criação guiada'}</small><h2>Confira sua ficha</h2>
+ <p>Ao salvar, seu nível, classe, raça, atributos e totais de combate aparecem no catálogo. O restante fica na ficha privada.</p>
+ ${imported?'<p>Confira o nível e os valores preenchidos. Magias em texto ficam em Anotações para revisão.</p>':''}
+ <div id="form14"></div></div></div><div class="gbottom"><button type="button" id="back15">Voltar</button><button class="primary" type="submit" form="entry">Salvar ficha</button></div>`
+ mountReview()
+ const form=$('#entry')
+ form.elements.level.readOnly=!imported
+ for(const key of ['role','race'])form.elements[key].required=true
+ const goBack=()=>{if(busy||touched&&!confirm('Descartar os ajustes desta revisão?'))return
+ d=null;firstReview=false;reviewBase=stopEditor=null;back()}
+ $('#back15').onclick=goBack
+ if(imported)root.oncancel=e=>{e.preventDefault();goBack()}
+}
+
 window.startSheet=(data,seed,write,close,logout)=>{
  evoRpc=seed.evolutionRPC
  challengeAccess=seed.openChallenges;preview=!!seed.preview;who=data.nome;rev=data.versao;persist=write;leave=close;exit=logout
@@ -326,8 +402,9 @@ window.startSheet=(data,seed,write,close,logout)=>{
  const card=deck[who]
  picture=seed.tarot|| (card?'tarot/'+card+'.webp':seed.image)
  fallback=seed.image
- d=data.dados||{schema:1,level:seed.level,role:seed.role,race:seed.race,player:'',attrs:seed.attrs,hp:seed.hp,hpMax:seed.hp,mp:seed.mp,mpMax:seed.mp,guard:1,armor:0,shield:0,bonus:seed.def-10-seed.attrs[1],penalty:0,caster:seed.role==='Clérigo'?4:3,dc:0,skills:base.map(a=>({a,t:false,b:0})),spells:[],powers:'',attacks:'',notes:'',bag:''}
- $('main').hidden=false;render()
+ $('main').hidden=false
+ if(!data.dados&&!preview){welcome();return}
+ d=data.dados;render()
 }
 </script></html>
 
