@@ -19,6 +19,15 @@ small,.hint,label{color:#c6bdb7;font-size:13px}small{display:block}.eyebrow{colo
 .split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
 .panel,.entry{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:15px}
 .line{margin:12px 0}.unit{flex-wrap:nowrap;border:1px solid transparent;border-top-color:#383339;padding:7px 4px;gap:6px}
+.unit[draggable]{user-select:none;-webkit-user-select:none}
+.unit[draggable],.unit[draggable] button.name{cursor:grab}
+.unit[draggable]::before{content:"";width:10px;height:18px;flex:none;background:radial-gradient(circle,#bcab9a 1.25px,transparent 1.5px) center/5px 6px}
+.unit[draggable]:hover{background-color:#332c30}
+.unit.dragging{opacity:.45;cursor:grabbing}
+.unit.before,.unit.after{position:relative}
+.unit.before::after,.unit.after::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--a);box-shadow:0 0 8px #eac38980;border-radius:4px;pointer-events:none}
+.unit.before::after{top:-2px}.unit.after::after{bottom:-2px}
+@media(pointer:coarse){.unit[draggable]::before{display:none}}
 .unit.selected{background:#352d2d;border-radius:6px}.unit.now{border-left:3px solid var(--a);background:#49262b}
 .unit button.name{flex:1;text-align:left;background:none;border:0;padding:3px 2px;font-size:15px;overflow-wrap:anywhere}
 .unit .name small{font-weight:400;font-size:12px}.score{min-width:29px;text-align:center;color:var(--a);font-weight:650}
@@ -152,14 +161,14 @@ export function mount(host,db,records,players){
  function row(v,i){
  const active=current?.id===v.id,object=v.kind==='object',off=!object&&!usable(v)
  const desc=[v.hp===0?'0 PV':v.skip?'Fora da fila':active?'Em turno':b.done.includes(v.id)?'Já agiu':kinds[v.kind],v.cond].filter(Boolean).join(' · ')
- return '<div class="unit '+(active?'now ':'')+(selected===v.id?'selected ':'')+(off?'out':'')+'"><span class="score">'+(object?'◆':v.score??'–')+'</span><button class="name" data-do="select" data-v="'+esc(v.id)+'">'+esc(v.name)+'<small>'+esc(desc)+'</small></button><span class="pv">'+(v.max?v.hp+'/'+v.max:'—')+'</span>'+(object?'':'<div class="move">'+button('up','↑',v.id,'',i===0,'Subir '+v.name)+button('down','↓',v.id,'',i===b.units.filter(t=>t.kind!=='object').length-1,'Descer '+v.name)+'</div>')+'</div>'
+ return '<div class="unit '+(active?'now ':'')+(selected===v.id?'selected ':'')+(off?'out':'')+'"'+(object?'':' draggable="true" data-pos="'+i+'" title="Arraste para mudar a ordem"')+'><span class="score">'+(object?'◆':v.score??'–')+'</span><button class="name" data-do="select" data-v="'+esc(v.id)+'">'+esc(v.name)+'<small>'+esc(desc)+'</small></button><span class="pv">'+(v.max?v.hp+'/'+v.max:'—')+'</span>'+(object?'':'<div class="move">'+button('up','↑',v.id,'',i===0,'Subir '+v.name)+button('down','↓',v.id,'',i===b.units.filter(t=>t.kind!=='object').length-1,'Descer '+v.name)+'</div>')+'</div>'
  }
  $('#body').innerHTML='<div class="between top"><h2>Combate</h2><div class="row">'+button('library','Bestiário')+button('new','+ Novo encontro','','gold')+'</div></div><div class="between"><div class="row">'+(b?'<select id="games" aria-label="Encontro">'+[...games].map(([k,o])=>'<option value="'+esc(k)+'" '+(k===key?'selected':'')+'>'+esc(o.name)+'</option>').join('')+'</select>'+button('options','Encontro •••'):'')+'</div><span role="status" id="state"></span></div>'+
  (!b?'<div class="empty">Crie um encontro para organizar os turnos.</div>':
  '<div class="turn"><div><span class="eyebrow">Rodada '+b.round+(current?' · Agora':' · Preparação')+'</span><h2>'+esc(current?.name||'Ordem de iniciativa')+'</h2><small>'+(valid.length?(preview.round>b.round?'Próxima rodada':'A seguir')+' · '+esc(one(preview.active)?.name):'Adicione ou reative participantes.')+'</small></div><div class="row">'+button('back','Anterior','','',!b.history.some(h=>valid.some(u=>u.id===h.id)))+button('next',current?'Próximo turno →':'Iniciar combate','','gold',!valid.length)+'</div></div>'+
  '<div class="split"><section class="panel queue"><div class="between"><h3>Fila de turnos</h3>'+button('undo','Desfazer','','bare',!undo)+'</div><div class="tools line">'+button('party','+ Jogadores')+button('enemy','+ Inimigo')+button('initiative','Iniciativas','','',!b.units.some(v=>v.kind!=='object'))+'</div>'+
  b.units.filter(v=>v.kind!=='object').map(row).join('')+(b.units.some(v=>v.kind==='object')?'<h4>Objetivos sem turno</h4>'+b.units.filter(v=>v.kind==='object').map(row).join(''):'')+
- '<div class="hint line">Toque no nome para ler a ficha. As setas mudam a ordem. Quem já agiu espera a próxima rodada.</div><details '+(b.notes?'open':'')+'><summary>Notas do encontro</summary>'+note(b.notes)+button('options','Editar notas','','bare')+'</details></section><section class="panel sheet">'+sheet(u)+'</section></div>')
+ '<div class="hint line">Toque no nome para ler a ficha. Arraste a linha com o mouse ou use as setas para mudar a ordem. Quem já agiu espera a próxima rodada.</div><details '+(b.notes?'open':'')+'><summary>Notas do encontro</summary>'+note(b.notes)+button('options','Editar notas','','bare')+'</details></section><section class="panel sheet">'+sheet(u)+'</section></div>')
  status()
  }
  function book(){
@@ -171,6 +180,54 @@ export function mount(host,db,records,players){
  function choose(k){key=k;undo=null;selected='';render()}
  const notes=b=>nameField(b?.name)+field('notes','Notas do encontro',b?.notes,'area')
  const members=b=>b.units.filter(t=>t.kind!=='object'),objects=b=>b.units.filter(t=>t.kind==='object')
+ function move(from,to){
+ if(from===to||from<0||to<0||to>=members(game()).length)return
+ return modify(o=>{
+ const m=members(o),[unit]=m.splice(from,1)
+ m.splice(to,0,unit)
+ o.units=m.concat(objects(o))
+ },selected)
+ }
+ let dragged=null
+ const rowAt=e=>e.target.closest('.unit[draggable]')
+ function unmark(){
+ root.querySelectorAll('.unit.before,.unit.after').forEach(row=>row.classList.remove('before','after'))
+ }
+ function release(){
+ dragged?.classList.remove('dragging')
+ dragged=null
+ unmark()
+ }
+ root.addEventListener('dragstart',e=>{
+ const row=rowAt(e)
+ if(!row)return
+ if(busy||conflict||e.target.closest('.move'))return e.preventDefault()
+ dragged=row
+ e.dataTransfer.effectAllowed='move'
+ e.dataTransfer.setData('text/plain',row.dataset.pos)
+ requestAnimationFrame(()=>{if(dragged===row)row.classList.add('dragging')})
+ })
+ root.addEventListener('dragover',e=>{
+ if(!dragged)return
+ const row=rowAt(e)
+ unmark()
+ if(!row||row===dragged)return
+ e.preventDefault()
+ e.dataTransfer.dropEffect='move'
+ row.classList.add(+row.dataset.pos<+dragged.dataset.pos?'before':'after')
+ })
+ root.addEventListener('dragleave',e=>{
+ const row=rowAt(e)
+ if(dragged&&row&&!row.contains(e.relatedTarget))row.classList.remove('before','after')
+ })
+ root.addEventListener('drop',e=>{
+ if(!dragged)return
+ e.preventDefault()
+ const row=rowAt(e),from=+dragged.dataset.pos
+ release()
+ if(row&&!busy&&!conflict)move(from,+row.dataset.pos)
+ })
+ root.addEventListener('dragend',release)
  root.addEventListener('input',e=>{
  if(e.target.name==='search')root.querySelectorAll('.entry').forEach(el=>el.hidden=!el.querySelector('strong').textContent.toLowerCase().includes(e.target.value.trim().toLowerCase()))
  })
@@ -205,7 +262,9 @@ export function mount(host,db,records,players){
  case 'next':return modify(next)
  case 'back':return modify(back)
  case 'undo':return save(key,undo,()=>{selected=undo.active;undo=null})
- case 'up':case 'down':return modify(o=>{let m=members(o),i=m.findIndex(x=>x.id===v);m.splice(i+(a==='up'?-1:1),0,...m.splice(i,1));o.units=m.concat(objects(o))},selected)
+ case 'up':case 'down':{
+ const i=members(b).findIndex(x=>x.id===v)
+ return move(i,i+(a==='up'?-1:1))}
  case 'now':return modify(o=>{o.active=v;o.done=o.done.filter(t=>t!==v)})
  case 'pause':return modify(o=>{o.units.find(t=>t.id===v).skip=!u.skip},v)
  case 'cond':return form(a,u.name,field('cond','Condições e duração',u.cond),'Salvar',v)
