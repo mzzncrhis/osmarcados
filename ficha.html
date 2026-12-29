@@ -153,7 +153,7 @@ main:has(#start15):before,main:has(#start15):after,main:has(#start15)>.title{dis
 </style><main hidden><div class=title>Tormenta20</div><div id=view></div><div id=log class=log aria-live=polite></div></main>
 <script>
 const $=s=>document.querySelector(s),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-let preview=false,d,who,rev,persist,leave,exit,dirty=false,busy=false,editing=false,fight=false,snapshot,undo,idx=-1,picture,fallback
+let art17,preview=false,d,who,rev,persist,leave,exit,dirty=false,busy=false,editing=false,fight=false,snapshot,undo,idx=-1,picture,fallback
 const mod=['FOR','DES','CON','INT','SAB','CAR']
 const names='Acrobacia|Adestramento|Atletismo|Atuação|Cavalgar|Conhecimento|Cura|Diplomacia|Enganação|Fortitude|Furtividade|Guerra|Iniciativa|Intimidação|Intuição|Investigação|Jogatina|Ladinagem|Luta|Misticismo|Nobreza|Ofício I|Ofício II|Percepção|Pilotagem|Pontaria|Reflexos|Religião|Sobrevivência|Vontade'.split('|')
 const base=[1,5,0,5,1,3,4,5,5,2,1,3,1,5,4,3,5,1,0,3,3,3,3,4,1,1,1,4,4,4]
@@ -253,7 +253,7 @@ async function edit(){
  }
  let changedSteps=false
  editor.track=v=>{changedSteps=v;dirty=snapshot.pending||v}
- try{await engine.wizard({editor})}catch(err){restoreSheet();editing=false;$('#t20g')?.remove();render();status('Erro ao recuperar as escolhas. Reabra a ficha.');console.error(err)}
+ try{await engine.wizard({art17,editor})}catch(err){restoreSheet();editing=false;$('#t20g')?.remove();render();status('Erro ao recuperar as escolhas. Reabra a ficha.');console.error(err)}
 }
 
 function mountReview(){
@@ -331,7 +331,7 @@ document.getElementById('view').addEventListener('click',ev=>{
  const b=ev.target.closest('[data-mana16]')
  if(b&&rules13&&!editing)rules13.consultMana(d,b.dataset.mana16,(n,label)=>change('mp',-n,label))
 })
-const importRules=import('./guia.mjs?v=16').then(m=>{rules13=m;if(d&&!editing)render();return m}).catch(e=>{console.error(e);return null})
+const importRules=import('./guia.mjs?v=17').then(m=>{rules13=m;if(d&&!editing)render();return m}).catch(e=>{console.error(e);return null})
 async function advanceLevel(){
  if(busy||editing||dirty){status('Salve a ficha antes de evoluir.');return}
  const rules=await importRules
@@ -366,7 +366,7 @@ async function begin15(file){
  const engine=await importRules
  if(!engine)throw Error('Não foi possível carregar o criador. Reabra a ficha.')
  if(file){
- const {readPDF}=await import('./cadastro.mjs?v=5')
+ const {readPDF}=await import('./cadastro.mjs?v=17')
  const {d:sheet,nome}=await readPDF(file)
  if(!sheet.race.trim()&&!sheet.role.trim()&&!sheet.attrs.some(Boolean)&&sheet.hpMax<=1)throw Error('O PDF parece estar em branco. Use o modelo preenchido ou escolha Criar do zero.')
  if(nome&&nome.trim().toLowerCase()!==who.trim().toLowerCase()&&!confirm('O PDF está em nome de '+nome+'. Importar para '+who+'?')){msg.textContent='';return}
@@ -375,7 +375,7 @@ async function begin15(file){
  firstCheck(sheet,root,()=>{close();welcome()},close,true)
  }else{
  editing=true
- await engine.wizard({onboard:{who,track:v=>{dirty=v},cancel:()=>{if(dirty&&!confirm('Descartar esta criação?'))return false;welcome();return true},review:firstCheck}})
+ await engine.wizard({art17,onboard:{who,track:v=>{dirty=v},cancel:()=>{if(dirty&&!confirm('Descartar esta criação?'))return false;welcome();return true},review:firstCheck}})
  }
  msg.textContent=''
  }catch(err){editing=false;msg.textContent=err.message||'Não foi possível abrir a ficha.'}
@@ -405,7 +405,7 @@ window.startSheet=(data,seed,write,close,logout)=>{
  const deck={'Julio Nagaita':'Julio','Lian':'Lian','Derek Tesla':'Derek','Rannir Curie':'Rannir','Aeryn Elaris':'Aeryn','Rico Patachoca':'Rico','Stiven Boscado':'Stiven'}
  const card=deck[who]
  picture=seed.tarot|| (card?'tarot/'+card+'.webp':seed.image)
- fallback=seed.image
+ fallback=seed.image;art17={portrait:seed.retrato||fallback,tarot:picture}
  $('main').hidden=false
  if(!data.dados&&!preview){welcome();return}
  d=data.dados;render()
