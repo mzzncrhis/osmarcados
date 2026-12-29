@@ -204,7 +204,7 @@ function render(){
  <div class=battle><h2>Testes rápidos</h2><div class=tests>${tests.map(i=>button(names[i]+'<b>'+sign(total(i)[0])+'</b>','test('+i+')','')).join('')}</div></div>
  <div class=columns><section><h2>Combate</h2><div class=numbers><div><small>Defesa</small><b>${defense()}</b></div><div><small>Iniciativa</small><b>${sign(total(12)[0])}</b></div><div><small>CD magia</small><b>${cd()}</b></div></div>
  <h2>Ataques</h2>${rules13?rules13.sheetDetails(d):''}<div class=ink>${esc(String(d.attacks||'').split('\n').filter(v=>!rules13||!d.progress?.autoLines?.includes(v)).join('\n'))}</div>
- <h2>Magias</h2>${d.spells.map((s,i)=>button('<b>'+esc(s.name||'Magia')+'</b><small>'+s.cost+' PM</small>','spell('+i+')','spell')+(idx===i?'<div class=sheet><p>'+esc(s.desc)+'</p>'+button('Conjurar · '+s.cost+' PM',"cast("+i+")",'highlight')+'</div>':'')).join('')||'Nenhuma magia registrada.'}
+ <h2>Magias</h2>${rules13?rules13.manaHTML(d):d.spells.map((s,i)=>button('<b>'+esc(s.name||'Magia')+'</b><small>'+s.cost+' PM</small>','spell('+i+')','spell')+(idx===i?'<div class=sheet><p>'+esc(s.desc)+'</p>'+button('Conjurar · '+s.cost+' PM',"cast("+i+")",'highlight')+'</div>':'')).join('')||'Nenhuma magia registrada.'}
  ${[['Poderes e habilidades','powers'],['Inventário','bag'],['Notas','notes']].map(([n,k])=>'<div class=extra><h2>'+n+'</h2><div class=ink>'+esc(d[k]||'—')+'</div></div>').join('')}
  </section><section class=skills><h2>Perícias</h2><div class=legend><span>Perícia</span><span>Total</span><span>½ Nv.</span><span>Atrib.</span><span>Treino</span><span>Outros</span></div>
  ${names.map((n,i)=>{const [v,...rest]=total(i);return button([n,v===null?'ND':sign(v),...rest].map(j=>'<span>'+j+'</span>').join(''),'test('+i+')','skill')}).join('')}
@@ -327,7 +327,11 @@ window.hasChanges=()=>busy||dirty
 window.canLeave=()=>!busy&&(!dirty||confirm('Fechar e descartar as alterações não salvas?'))
 window.onkeydown=e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){e.preventDefault();leave()}}
 let rules13,evoRpc
-const importRules=import('./guia.mjs?v=15').then(m=>{rules13=m;if(d&&!editing)render();return m}).catch(e=>{console.error(e);return null})
+document.getElementById('view').addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-mana16]')
+ if(b&&rules13&&!editing)rules13.consultMana(d,b.dataset.mana16,(n,label)=>change('mp',-n,label))
+})
+const importRules=import('./guia.mjs?v=16').then(m=>{rules13=m;if(d&&!editing)render();return m}).catch(e=>{console.error(e);return null})
 async function advanceLevel(){
  if(busy||editing||dirty){status('Salve a ficha antes de evoluir.');return}
  const rules=await importRules
