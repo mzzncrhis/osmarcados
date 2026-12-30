@@ -837,7 +837,7 @@ body:has(#sheetPane[open]){overflow:hidden}
     </div>
 
     <!-- ===== PERSONAGEM 7: Stiven ===== -->
-    <div class="char-card-outer" onclick="flipCard(this)">
+    <div class="char-card-outer" data-oculto style="display:none!important" onclick="flipCard(this)">
       <div class="char-card-inner">
         <div class="card-front">
           <div class="char-image-wrap"><img src="assets/images/stiven.jpeg"></div>
@@ -1382,7 +1382,7 @@ h1:before,h1:after{display:none}
 
   let offset = 0;
 
-  function cards() { return Array.from(grid.querySelectorAll('.char-card-outer')); }
+  function cards() { return Array.from(grid.querySelectorAll('.char-card-outer:not([data-oculto])')); }
   function total() { return cards().length; }
   function pages() { return Math.max(1, total() - VISIBLE + 1); }
   function curPage() { return offset; }
