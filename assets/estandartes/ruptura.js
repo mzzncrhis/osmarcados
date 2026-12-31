@@ -43,6 +43,7 @@
   reduce.addEventListener?.('change',sync);
   grid.addEventListener('pointermove',()=>{if(grid.classList.contains('dragging')) stop()});
   document.querySelectorAll('.carousel-wrap .arrow-btn,#pagination').forEach(n=>n.addEventListener('click',stop,true));
+  grid.addEventListener('partychange',stop);
   grid.classList.add('ruptura');
 
   // Triângulos vizinhos têm os mesmos vértices para não deixar frestas antes da ruptura.
@@ -74,11 +75,28 @@
       canvas.style.cssText='width:'+width+'px;height:'+height+'px';
       const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);return ctx;
     }
-    const pad=w*.62, ctx=surface(w+2*pad,h+2*pad);
+    const pad=mobile.matches?h*.35:w*.62, ctx=surface(w+2*pad,h+2*pad);
     ctx.canvas.style.position='absolute';ctx.canvas.style.left=ctx.canvas.style.top=-pad+'px';
     layer.append(ctx.canvas);ctx.translate(pad,pad);
     const photo=surface(w,h);
+    const wide=mobile.matches&&grid.classList.contains('spot');
+    if(wide){
+      const alt=document.querySelector('#party-picks [aria-pressed=true] img');
+      if(alt?.naturalWidth)img=alt;
+    }
     const align=parseFloat(getComputedStyle(img).objectPosition)/100;
+    if(wide){
+      photo.fillStyle='#210e12';photo.fillRect(0,0,w,h);
+      if(img.naturalWidth){
+        const ratio=Math.max(w*.61/img.naturalWidth,h/img.naturalHeight);
+        const eye=parseFloat(img.style.getPropertyValue('--eye'))||22;
+        const iw=img.naturalWidth*ratio,ih=img.naturalHeight*ratio;
+        photo.drawImage(img,w*.39+(w*.61-iw)/2,(h-ih)*eye/100,iw,ih);
+        const shade=photo.createLinearGradient(w*.39,0,w*.634,0);
+        shade.addColorStop(0,'#210e12');shade.addColorStop(1,'#210e1200');
+        photo.fillStyle=shade;photo.fillRect(0,0,w,h);
+      }
+    }else{
     photo.beginPath();photo.moveTo(0,0);photo.lineTo(w,0);photo.lineTo(w,.94*h);
     photo.lineTo(w*.5,h);photo.lineTo(0,.94*h);photo.closePath();photo.clip();
     photo.fillStyle='#461a1a';photo.fillRect(0,0,w,h);
@@ -89,6 +107,7 @@
     const shade=photo.createLinearGradient(0,h*.45,0,h);
     shade.addColorStop(0,'#11070820');shade.addColorStop(.65,'#110708f5');shade.addColorStop(1,'#26090b');
     photo.fillStyle=shade;photo.fillRect(0,0,w,h);
+    }
     const {pieces,sparks}=fracture(w,h);
     const glow=ctx.createRadialGradient(w*.5,h*.56,0,w*.5,h*.56,w*.7);
     glow.addColorStop(0,'#ff4000aa');glow.addColorStop(1,'#ff210000');
@@ -141,7 +160,7 @@
 
     const oldHeight=box(grid).height;
     const img=face.querySelector('img');
-    const still=!enabled()||!first.width;
+    const still=(mobile.matches&&reduce.matches)||!enabled()||!first.width;
     const others=Array.from(grid.querySelectorAll('.char-card-outer')).filter(c=>c!==card&&c.offsetWidth);
     const old=others.map(c=>box(c.querySelector(".char-card-inner")));
     const paper=closing&&!still?back.cloneNode(true):back;
@@ -157,7 +176,7 @@
     if(!last.width)return;
     // A segunda coluna passa para uma linha própria. Mantenha o efeito
     // visível mesmo quando a mudança de linha deslocar a janela inteira.
-    if(mobile.matches){
+    if(mobile.matches&&!grid.classList.contains("spot")){
       first.y=Math.max(0, Math.min(innerHeight-first.height, last.top+(last.height-first.height)/2));
 
     }
@@ -189,7 +208,7 @@
         {offset:.73,opacity:1,transform:'translate(0,0) scale(.98)'},{opacity:1,transform:'none'}]);
       [...paper.children].forEach((child,i)=>animate(child,[{opacity:0,offset:.39+i*.04},{opacity:1,offset:.73+i*.04}]));
       const settings={direction:'normal',easing:'ease-in-out'};
-      if(!mobile.matches){
+      if(!mobile.matches||grid.classList.contains("spot")){
         animate(grid,[{height:oldHeight+'px'},{height:origin.height+'px'}],settings);
       }
       const neighbors=others.map(c=>c.querySelector('.char-card-inner'));
@@ -214,7 +233,7 @@
       function frame(){
         if(active!==state)return;
         const v=clamp((performance.now()-began)/1000),t=closing?1-v:v;
-        if(v>=1||!card.isConnected||card.classList.contains('hidden'))return stop();
+        if(v>=1||!card.isConnected||(!mobile.matches&&card.classList.contains('hidden')))return stop();
         const shift=smooth((t-.06)/.59);
         group.style.transform='translate('+(-dx*shift)+'px,'+(-dy*shift)+'px)';
         draw(t);state.frame=requestAnimationFrame(frame);
