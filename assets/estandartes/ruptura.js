@@ -82,7 +82,7 @@
     const wide=mobile.matches&&grid.classList.contains('spot');
     if(wide){
       const alt=document.querySelector('#party-picks [aria-pressed=true] img');
-      if(alt?.naturalWidth)img=alt;
+      if(alt?.naturalWidth&&(!img.naturalWidth||img.src.endsWith('/aeryn.png')))img=alt;
     }
     const align=parseFloat(getComputedStyle(img).objectPosition)/100;
     if(wide){

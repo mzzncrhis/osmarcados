@@ -37,12 +37,18 @@
      transition=next.face.animate([{opacity:.28,transform:'translateX('+dir*18+'px)'},{opacity:1,transform:'none'}],{duration:270,easing:'cubic-bezier(.2,.7,.2,1)'});
    }
  }
- function syncPhoto(item){
-   const src=item.img.getAttribute('src');
-   if(!src)return;
-   const url=src.endsWith('/aeryn.png')?'assets/estandartes/aeryn-nix.webp':src;
-   if(item.thumb.getAttribute('src')!==url)item.thumb.src=url;
-
+ // A miniatura não depende da visibilidade nem do download da arte maior.
+ function syncPhoto({img,thumb}){
+   const src=img.getAttribute('src');
+   const banner=src?.endsWith('/aeryn.png')?'assets/estandartes/aeryn-nix.webp':src;
+   const fallback=img.dataset.codigo==='silas'?'assets/estandartes/silas-avatar.webp':null;
+   const urls=[...new Set([img.dataset.avatarSrc,fallback,banner].filter(Boolean))];
+   if(!urls.length||thumb.getAttribute('src')===urls[0])return;
+   const load=()=>{
+     thumb.onerror=urls.length>1?load:null;
+     thumb.src=urls.shift();
+   };
+   load();
  }
  function add(card){
    if(!card.matches?.('.char-card-outer:not([data-oculto])')||items.some(i=>i.card===card))return;
@@ -57,8 +63,12 @@
      if(grid.querySelector('.ruptura-layer'))grid.dispatchEvent(new Event('partychange'));
      choose(item,items.indexOf(item)>items.indexOf(current)?1:-1);
    };
+   if(img.dataset.codigo==='silas'){
+     const local='assets/estandartes/silas.webp';
+     img.addEventListener('error',()=>{if(img.getAttribute('src')!==local)img.src=local});
+   }
    items.push(item);syncPhoto(item);
-   new MutationObserver(()=>syncPhoto(item)).observe(img,{attributes:true,attributeFilter:['src']});
+   new MutationObserver(()=>syncPhoto(item)).observe(img,{attributes:true,attributeFilter:['src','data-avatar-src']});
    if(!current)choose(item);
  }
  Array.from(grid.children).forEach(add);
