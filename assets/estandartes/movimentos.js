@@ -40,19 +40,30 @@
    });
  }
  function request(){if(!frame&&full())frame=requestAnimationFrame(paint)}
+ let pending,moveFrame;
  function reset(card){
+   if(pending?.card===card){cancelAnimationFrame(moveFrame);pending=null}
    for(const key of ['--shine','--glint','--rx','--ry'])card.style.removeProperty(key);
  }
  document.addEventListener('pointermove',e=>{
    if(!full()||e.pointerType==='touch')return;
    const card=e.target.closest('.metal');
    if(!card)return;
-   const r=card.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width),y=clamp((e.clientY-r.top)/r.height);
+   if(!pending)moveFrame=requestAnimationFrame(follow);
+   pending={card,cx:e.clientX,cy:e.clientY};
+ },{passive:true});
+ function follow(){
+   const {card,cx,cy}=pending;
+   pending=null;
+   if(!full()||!card.isConnected)return;
+   const r=card.getBoundingClientRect();
+   if(!r.width||!r.height)return;
+   const x=clamp((cx-r.left)/r.width),y=clamp((cy-r.top)/r.height);
    card.style.setProperty('--rx',(0.5-y)*5+'deg');
    card.style.setProperty('--ry',(x-.5)*8+'deg');
    card.style.setProperty('--shine',(x-.5)*125+'%');
    card.style.setProperty('--glint','.57');
- },{passive:true});
+ }
  document.addEventListener('pointerout',e=>{
    const card=e.target.closest('.metal');
    if(card&&!card.contains(e.relatedTarget))reset(card);
@@ -101,7 +112,7 @@
          shown=true;
          const paper=view.closest('main');
          paper.classList.add('unseal');
-         setTimeout(()=>paper.classList.remove('unseal'),1450);
+         setTimeout(()=>paper.classList.remove('unseal'),1700);
        }
      }).observe(view,{childList:true});
    }

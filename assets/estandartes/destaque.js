@@ -21,7 +21,7 @@
      ghost.inert=true;ghost.classList.add('outgoing');
      ghost.setAttribute('aria-hidden','true');grid.append(ghost);
      ghost.animate([{opacity:1},{opacity:0,transform:'translateX('+(-dir*13)+'px)'}],
-       {duration:230,easing:'ease-out',fill:'forwards'}).onfinish=()=>ghost.remove();
+       {duration:410,easing:'cubic-bezier(.33,0,.67,1)',fill:'forwards'}).onfinish=()=>ghost.remove();
    }
    if(current){
      current.card.removeAttribute('data-active');
@@ -35,7 +35,7 @@
    if(rect.left<bounds.left||rect.right>bounds.right)
      rail.scrollBy({left:rect.left-bounds.left+(rect.width-bounds.width)/2,behavior:motion()?'smooth':'instant'});
    if(animate){
-     transition=next.face.animate([{opacity:.28,transform:'translateX('+dir*18+'px)'},{opacity:1,transform:'none'}],{duration:270,easing:'cubic-bezier(.2,.7,.2,1)'});
+     transition=next.face.animate([{opacity:.08,transform:'translateX('+dir*18+'px)'},{opacity:1,transform:'none'}],{duration:410,easing:'cubic-bezier(.33,0,.67,1)'});
    }
  }
  // A miniatura não depende da visibilidade nem do download da arte maior.
