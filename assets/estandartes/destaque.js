@@ -10,7 +10,8 @@
  function clear(){
    transition?.cancel();outgoing?.remove();outgoing=null;
  }
- const motion=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches&&document.getElementById('rupturaMode')?.value!=='off';
+ const motion=()=>document.documentElement.dataset.motion==='on';
+ window.addEventListener('motionchange',clear);
  function choose(next,dir=0){
    if(!next||next===current)return;
    clear();

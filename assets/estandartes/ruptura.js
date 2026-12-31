@@ -1,31 +1,15 @@
 // A ficha real continua no catálogo. O efeito usa apenas o retrato público.
 (() => {
   const grid = document.getElementById('party-grid');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
   const mobile = matchMedia('(max-width:600px)');
   const mark = document.querySelector('.campanha .marca');
   const clamp = n => Math.max(0, Math.min(1,n));
   const smooth = n => clamp(n)**2*(3-2*clamp(n));
   const box = node => node.getBoundingClientRect();
   let active;
-  const control=document.getElementById('rupturaMode') || document.createElement('select');
-  if (!control.options.length) control.add(new Option('Sistema','auto'));
-  const key='osmarcados.ruptura';
-  control.value='on';
-  try {
-    const saved=localStorage.getItem(key);
-    if(['on','off','auto'].includes(saved))control.value=saved;
-  } catch {}
-  const enabled=()=>control.value==='on'||(control.value==='auto'&&!reduce.matches);
-  function sync(){
-    control.options[0].textContent=reduce.matches?'Sistema (desativada)':'Sistema (ativada)';
-    stop();
-  }
-  control.addEventListener('change',()=>{
-    try {localStorage.setItem(key,control.value)} catch {}
-    sync();
-  });
-  sync();
+  const enabled=()=>document.documentElement.dataset.motion==='on';
+  window.addEventListener('motionchange',stop);
   function stop() {
     if (!active) return;
     cancelAnimationFrame(active.frame);
@@ -40,7 +24,7 @@
     layoutWidth=innerWidth;
   });
   window.addEventListener('pagehide',stop);
-  reduce.addEventListener?.('change',sync);
+
   grid.addEventListener('pointermove',()=>{if(grid.classList.contains('dragging')) stop()});
   document.querySelectorAll('.carousel-wrap .arrow-btn,#pagination').forEach(n=>n.addEventListener('click',stop,true));
   grid.addEventListener('partychange',stop);
@@ -160,7 +144,7 @@
 
     const oldHeight=box(grid).height;
     const img=face.querySelector('img');
-    const still=(mobile.matches&&reduce.matches)||!enabled()||!first.width;
+    const still=!enabled()||!first.width;
     const others=Array.from(grid.querySelectorAll('.char-card-outer')).filter(c=>c!==card&&c.offsetWidth);
     const old=others.map(c=>box(c.querySelector(".char-card-inner")));
     const paper=closing&&!still?back.cloneNode(true):back;
